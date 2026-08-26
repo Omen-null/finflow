@@ -50,4 +50,7 @@ export const api = {
   getBudgets: () => request('/budgets'),
   createBudget: (payload) => request('/budgets', { method: 'POST', body: JSON.stringify(payload) }),
   deleteBudget: (id) => request(`/budgets/${id}`, { method: 'DELETE' }),
+
+  // System
+  getSystemStatus: () => request('/system/status'),
 };

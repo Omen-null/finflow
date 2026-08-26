@@ -1,26 +1,29 @@
 import React from 'react';
-import { X, RefreshCw, Moon, Sun, DollarSign, Globe, CheckCircle2 } from 'lucide-react';
+import { X, Moon, Sun, DollarSign, Database, Server, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { useTheme } from '../../context/ThemeContext';
 
 export const SettingsModal = ({ isOpen, onClose }) => {
-  const { currency, setCurrency, resetToDefaults, transactions } = useFinance();
+  const { currency, setCurrency, dbInfo, checkDbStatus } = useFinance();
   const { theme, toggleTheme } = useTheme();
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/50 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-md bg-white dark:bg-[#1e293b] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white dark:bg-[#1A1A1A] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">Workspace Preferences</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/8">
+          <div>
+            <p className="label-xs mb-0.5">Preferences</p>
+            <h3 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">Workspace Settings</h3>
+          </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -28,25 +31,80 @@ export const SettingsModal = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-6 space-y-5">
+          {/* Live MySQL Database Connection Status */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
+                <Database className="w-4 h-4 text-[#9B9289]" />
+                MySQL Database Connection
+              </label>
+              <button
+                type="button"
+                onClick={checkDbStatus}
+                className="text-[11px] font-bold text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] underline"
+              >
+                Check Link
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8 space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-[#9B9289]">Status:</span>
+                <span className="inline-flex items-center gap-1.5 font-bold">
+                  {dbInfo?.connected ? (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <span className="text-emerald-600 dark:text-emerald-400">Live & Connected</span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
+                      <span className="text-rose-500">Offline / Disconnected</span>
+                    </>
+                  )}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[#9B9289]">Active Database:</span>
+                <span className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
+                  {dbInfo?.database || 'finflow_db'}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[#9B9289]">Host & Port:</span>
+                <span className="font-semibold text-[#3A3630] dark:text-[#FBF9F6]">
+                  {dbInfo?.host || 'localhost'}:{dbInfo?.port || 3306}
+                </span>
+              </div>
+            </div>
+          </div>
+
           {/* Currency */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <DollarSign className="w-4 h-4 text-indigo-500" />
-              Primary Accounting Currency
+            <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
+              <DollarSign className="w-4 h-4 text-[#9B9289]" />
+              Accounting Currency
             </label>
-            <div className="grid grid-cols-3 gap-2">
-              {['USD', 'EUR', 'GBP'].map((cur) => (
+            <div className="grid grid-cols-4 gap-2">
+              {[
+                { code: 'USD', symbol: '$' },
+                { code: 'EUR', symbol: '€' },
+                { code: 'GBP', symbol: '£' },
+                { code: 'LKR', symbol: 'Rs' },
+              ].map((cur) => (
                 <button
-                  key={cur}
+                  key={cur.code}
                   type="button"
-                  onClick={() => setCurrency(cur)}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                    currency === cur
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                  onClick={() => setCurrency(cur.code)}
+                  className={`py-2 px-2.5 rounded-xl text-xs font-extrabold border transition-all ${
+                    currency === cur.code
+                      ? 'bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] border-transparent shadow-sm'
+                      : 'bg-[#FBF9F6] dark:bg-white/6 text-[#3A3630] dark:text-[#9B9289] border-[#E8E2DA] dark:border-white/10 hover:border-[#0F0E0D]'
                   }`}
                 >
-                  {cur} ({cur === 'USD' ? '$' : cur === 'EUR' ? '€' : '£'})
+                  {cur.code} ({cur.symbol})
                 </button>
               ))}
             </div>
@@ -54,7 +112,7 @@ export const SettingsModal = ({ isOpen, onClose }) => {
 
           {/* Theme */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
               {theme === 'dark' ? <Moon className="w-4 h-4 text-amber-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
               Interface Theme
             </label>
@@ -62,59 +120,36 @@ export const SettingsModal = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={() => theme !== 'light' && toggleTheme()}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all ${
                   theme === 'light'
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    ? 'bg-[#0F0E0D] text-[#FBF9F6] border-transparent shadow-sm'
+                    : 'bg-[#FBF9F6] dark:bg-white/6 text-[#3A3630] dark:text-[#9B9289] border-[#E8E2DA] dark:border-white/10'
                 }`}
               >
-                Light Mode
+                Light Warm Mode
               </button>
               <button
                 type="button"
                 onClick={() => theme !== 'dark' && toggleTheme()}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all ${
                   theme === 'dark'
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    ? 'bg-[#FBF9F6] text-[#0F0E0D] border-transparent shadow-sm'
+                    : 'bg-[#FBF9F6] text-[#3A3630] border-[#E8E2DA]'
                 }`}
               >
                 Dark Mode
               </button>
             </div>
           </div>
-
-          {/* Data Reset */}
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Reset Workspace Demo Data</p>
-                <p className="text-[11px] text-slate-400">Restore factory sample transactions & budgets</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm('Reset all transactions and budgets back to default sample records?')) {
-                    resetToDefaults();
-                    onClose();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 rounded-xl transition-colors"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                <span>Reset</span>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <div className="px-6 py-4 bg-[#F5F0EA] dark:bg-white/5 border-t border-[#E8E2DA] dark:border-white/8 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 text-xs font-bold rounded-xl transition-colors"
+            className="btn-primary text-xs px-5 py-2"
           >
-            Done
+            Save & Close
           </button>
         </div>
       </div>

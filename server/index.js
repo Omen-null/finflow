@@ -25,7 +25,29 @@ app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/budgets', budgetRoutes);
 
-// Health check endpoint
+// System & Database Health check endpoint
+app.get('/api/system/status', async (req, res) => {
+  try {
+    const pool = getPool();
+    const [rows] = await pool.query('SELECT DATABASE() AS currentDb, VERSION() AS version');
+    res.json({
+      connected: true,
+      database: rows[0]?.currentDb || process.env.DB_NAME || 'finflow_db',
+      version: rows[0]?.version || '',
+      host: process.env.DB_HOST || 'localhost',
+      port: process.env.DB_PORT || 3306,
+    });
+  } catch (err) {
+    res.json({
+      connected: false,
+      database: process.env.DB_NAME || 'finflow_db',
+      error: err.message,
+      host: process.env.DB_HOST || 'localhost',
+      port: process.env.DB_PORT || 3306,
+    });
+  }
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 });

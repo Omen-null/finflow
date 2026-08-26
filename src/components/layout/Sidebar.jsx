@@ -12,6 +12,7 @@ import {
   Database,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useFinance } from '../../context/FinanceContext';
 
 // FinFlow Logo component
 const FinFlowLogo = () => (
@@ -40,6 +41,7 @@ export const Sidebar = ({
   openSettings,
 }) => {
   const { user, isAuthenticated, logout } = useAuth();
+  const { dbInfo } = useFinance();
 
   const navItems = [
     { id: 'dashboard',    label: 'Overview',      icon: LayoutDashboard },
@@ -102,16 +104,22 @@ export const Sidebar = ({
         </div>
       </div>
 
-      {/* Database status pill */}
+      {/* Database status pill - 100% real dynamic MySQL details */}
       <div className="px-3 pb-3">
         <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8">
-          <span className={`w-2 h-2 rounded-full flex-shrink-0 ${isAuthenticated ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+          <span
+            className={`w-2 h-2 rounded-full flex-shrink-0 ${
+              dbInfo?.connected ? 'bg-emerald-500 shadow-sm shadow-emerald-500/50' : 'bg-rose-500'
+            }`}
+          />
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold text-[#3A3630] dark:text-[#FBF9F6] truncate">
-              {isAuthenticated ? 'MySQL Connected' : 'Not Connected'}
+            <p className="text-[11px] font-bold text-[#0F0E0D] dark:text-[#FBF9F6] truncate">
+              {dbInfo?.connected ? 'MySQL Connected' : 'MySQL Offline'}
             </p>
             <p className="text-[10px] text-[#9B9289] truncate">
-              {isAuthenticated ? `finflow_db — ${user?.email}` : 'Sign in to start'}
+              {dbInfo?.connected
+                ? `${dbInfo.database || 'finflow_db'} • ${dbInfo.host || 'localhost'}`
+                : 'Check MySQL on port 3306'}
             </p>
           </div>
           <Database className="w-3.5 h-3.5 text-[#9B9289] flex-shrink-0" />

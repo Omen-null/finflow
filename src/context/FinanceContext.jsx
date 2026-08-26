@@ -12,6 +12,33 @@ export const FinanceProvider = ({ children }) => {
   const [currency, setCurrency] = useState(() => localStorage.getItem('finflow_currency') || 'USD');
   const [toast, setToast] = useState(null);
   const [loadingData, setLoadingData] = useState(false);
+  const [dbInfo, setDbInfo] = useState({
+    connected: false,
+    database: '',
+    host: '',
+    port: 3306,
+  });
+
+  const checkDbStatus = async () => {
+    try {
+      const status = await api.getSystemStatus();
+      setDbInfo(status);
+      return status;
+    } catch (err) {
+      setDbInfo({
+        connected: false,
+        database: 'finflow_db',
+        error: err.message,
+      });
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    checkDbStatus();
+    const interval = setInterval(checkDbStatus, 20000);
+    return () => clearInterval(interval);
+  }, []);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -29,6 +56,7 @@ export const FinanceProvider = ({ children }) => {
     }
 
     setLoadingData(true);
+    checkDbStatus();
     try {
       const [txRes, budgetRes] = await Promise.all([api.getTransactions(), api.getBudgets()]);
       setTransactions(txRes.transactions || []);
@@ -201,6 +229,8 @@ export const FinanceProvider = ({ children }) => {
         showToast,
         loadingData,
         refreshData,
+        dbInfo,
+        checkDbStatus,
         addTransaction,
         updateTransaction,
         deleteTransaction,
