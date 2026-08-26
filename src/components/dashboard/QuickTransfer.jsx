@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { Send, Check, DollarSign } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
+import { getCurrencySymbol } from '../../utils/formatters';
 
 export const QuickTransfer = () => {
   const { addTransaction, currency } = useFinance();
   const [selectedRecipient, setSelectedRecipient] = useState('AWS Services');
   const [amount, setAmount] = useState('150');
   const [loading, setLoading] = useState(false);
+
+  const symbol = getCurrencySymbol(currency);
 
   const recipients = [
     { name: 'AWS Services', avatar: 'AWS', category: 'Infrastructure' },
@@ -81,9 +84,9 @@ export const QuickTransfer = () => {
 
       {/* Transfer Input Form */}
       <form onSubmit={handleSend} className="space-y-3">
-          <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9B9289]">
-            <DollarSign className="w-4 h-4" />
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9B9289] font-bold text-xs">
+            <span>{symbol.trim()}</span>
           </div>
           <input
             type="number"
@@ -93,7 +96,7 @@ export const QuickTransfer = () => {
             min="1"
             step="any"
             required
-            className="lustre-input pl-9 pr-24 py-2.5"
+            className="lustre-input pl-10 pr-24 py-2.5"
           />
           <button
             type="submit"

@@ -12,13 +12,14 @@ import {
 import { MONTHLY_ANALYTICS } from '../../data/mockData';
 import { useFinance } from '../../context/FinanceContext';
 import { useTheme } from '../../context/ThemeContext';
+import { getCurrencySymbol } from '../../utils/formatters';
 
 export const RevenueChart = () => {
   const { currency } = useFinance();
   const { theme } = useTheme();
   const [timeframe, setTimeframe] = useState('6M');
 
-  const symbol = currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
+  const symbol = getCurrencySymbol(currency);
 
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {

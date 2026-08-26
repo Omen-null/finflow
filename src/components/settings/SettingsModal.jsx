@@ -1,13 +1,21 @@
 import React from 'react';
-import { X, Moon, Sun, DollarSign, Database, Server, CheckCircle2, AlertCircle } from 'lucide-react';
+import { X, Moon, Sun, DollarSign, Database, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { useTheme } from '../../context/ThemeContext';
+import { FlagIcon } from '../common/FlagIcon';
 
 export const SettingsModal = ({ isOpen, onClose }) => {
   const { currency, setCurrency, dbInfo, checkDbStatus } = useFinance();
   const { theme, toggleTheme } = useTheme();
 
   if (!isOpen) return null;
+
+  const currencies = [
+    { code: 'USD', name: 'US Dollar', symbol: '$' },
+    { code: 'EUR', name: 'Euro', symbol: '€' },
+    { code: 'GBP', name: 'British Pound', symbol: '£' },
+    { code: 'LKR', name: 'Sri Lankan Rupee', symbol: 'Rs.' },
+  ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/50 backdrop-blur-sm animate-fade-in">
@@ -81,30 +89,26 @@ export const SettingsModal = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Currency */}
+          {/* Currency with Flag Icons */}
           <div className="space-y-2">
             <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
               <DollarSign className="w-4 h-4 text-[#9B9289]" />
               Accounting Currency
             </label>
-            <div className="grid grid-cols-4 gap-2">
-              {[
-                { code: 'USD', symbol: '$' },
-                { code: 'EUR', symbol: '€' },
-                { code: 'GBP', symbol: '£' },
-                { code: 'LKR', symbol: 'Rs' },
-              ].map((cur) => (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {currencies.map((cur) => (
                 <button
                   key={cur.code}
                   type="button"
                   onClick={() => setCurrency(cur.code)}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-extrabold border transition-all ${
+                  className={`flex flex-col items-center gap-1.5 py-2.5 px-2 rounded-2xl text-xs font-extrabold border transition-all ${
                     currency === cur.code
                       ? 'bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] border-transparent shadow-sm'
                       : 'bg-[#FBF9F6] dark:bg-white/6 text-[#3A3630] dark:text-[#9B9289] border-[#E8E2DA] dark:border-white/10 hover:border-[#0F0E0D]'
                   }`}
                 >
-                  {cur.code} ({cur.symbol})
+                  <FlagIcon currency={cur.code} className="w-5 h-3.5" />
+                  <span className="leading-tight">{cur.code} ({cur.symbol})</span>
                 </button>
               ))}
             </div>

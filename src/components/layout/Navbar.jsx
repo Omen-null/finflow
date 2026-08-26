@@ -14,6 +14,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
 import { exportToCSV } from '../../utils/formatters';
+import { CurrencyDropdown } from '../common/CurrencyDropdown';
 
 // FinFlow wordmark for mobile topbar
 const MobileLogo = () => (
@@ -36,7 +37,7 @@ const TAB_LABELS = {
 
 export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab }) => {
   const { theme, toggleTheme } = useTheme();
-  const { transactions, currency, setCurrency } = useFinance();
+  const { transactions } = useFinance();
   const { user, isAuthenticated, logout } = useAuth();
 
   const handleExport = () => {
@@ -72,17 +73,10 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab }) => {
 
       {/* Right actions */}
       <div className="flex items-center gap-2">
-        {/* Currency selector */}
-        <select
-          value={currency}
-          onChange={(e) => setCurrency(e.target.value)}
-          className="hidden sm:block bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 text-xs font-bold text-[#3A3630] dark:text-[#FBF9F6] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/20 dark:focus:ring-white/10 cursor-pointer shadow-card"
-        >
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="GBP">GBP (£)</option>
-          <option value="LKR">LKR (Rs)</option>
-        </select>
+        {/* Currency selector with Flag */}
+        <div className="hidden sm:block">
+          <CurrencyDropdown />
+        </div>
 
         {/* Export CSV */}
         <button

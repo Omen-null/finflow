@@ -1,60 +1,35 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { api, setAuthToken, getAuthToken } from '../services/api';
+import { clientDb } from '../services/storage';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('finflow_user');
-    return saved ? JSON.parse(saved) : null;
-  });
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(() => clientDb.getSession());
+  const [loading, setLoading] = useState(false);
 
-  // Check existing token on mount
   useEffect(() => {
-    const token = getAuthToken();
-    if (token) {
-      api
-        .getProfile()
-        .then((res) => {
-          if (res.user) {
-            setUser(res.user);
-            localStorage.setItem('finflow_user', JSON.stringify(res.user));
-          }
-        })
-        .catch(() => {
-          logout();
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    } else {
-      setLoading(false);
+    const session = clientDb.getSession();
+    if (session) {
+      setUser(session);
     }
+    setLoading(false);
   }, []);
 
   const login = async (email, password) => {
-    const data = await api.login({ email, password });
-    setAuthToken(data.token);
+    const data = await clientDb.login({ email, password });
     setUser(data.user);
-    localStorage.setItem('finflow_user', JSON.stringify(data.user));
     return data;
   };
 
   const register = async (name, email, password) => {
-    const data = await api.register({ name, email, password });
-    setAuthToken(data.token);
+    const data = await clientDb.register({ name, email, password });
     setUser(data.user);
-    localStorage.setItem('finflow_user', JSON.stringify(data.user));
     return data;
   };
 
   const logout = () => {
-    setAuthToken(null);
+    clientDb.logout();
     setUser(null);
-    localStorage.removeItem('finflow_user');
-    localStorage.removeItem('finflow_transactions');
-    localStorage.removeItem('finflow_budgets');
   };
 
   return (

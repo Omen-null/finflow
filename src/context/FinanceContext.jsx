@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { api } from '../services/api';
+import { clientDb } from '../services/storage';
 import { useAuth } from './AuthContext';
 
 const FinanceContext = createContext();
@@ -9,36 +9,10 @@ export const FinanceProvider = ({ children }) => {
 
   const [transactions, setTransactions] = useState([]);
   const [budgets, setBudgets] = useState([]);
-  const [currency, setCurrency] = useState(() => localStorage.getItem('finflow_currency') || 'USD');
+  const [currency, setCurrency] = useState(() => localStorage.getItem('finflow_currency') || 'LKR');
   const [toast, setToast] = useState(null);
   const [loadingData, setLoadingData] = useState(false);
-  const [dbInfo, setDbInfo] = useState({
-    connected: false,
-    database: '',
-    host: '',
-    port: 3306,
-  });
-
-  const checkDbStatus = async () => {
-    try {
-      const status = await api.getSystemStatus();
-      setDbInfo(status);
-      return status;
-    } catch (err) {
-      setDbInfo({
-        connected: false,
-        database: 'finflow_db',
-        error: err.message,
-      });
-      return null;
-    }
-  };
-
-  useEffect(() => {
-    checkDbStatus();
-    const interval = setInterval(checkDbStatus, 20000);
-    return () => clearInterval(interval);
-  }, []);
+  const [dbInfo, setDbInfo] = useState(() => clientDb.getDatabaseInfo());
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -47,26 +21,25 @@ export const FinanceProvider = ({ children }) => {
     }, 3500);
   };
 
-  // Fetch real user data from MySQL database
+  // Load user data directly from client persistent database
   const refreshData = async () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !user?.id) {
       setTransactions([]);
       setBudgets([]);
       return;
     }
 
     setLoadingData(true);
-    checkDbStatus();
     try {
-      const [txRes, budgetRes] = await Promise.all([api.getTransactions(), api.getBudgets()]);
-      setTransactions(txRes.transactions || []);
-      setBudgets(budgetRes.budgets || []);
+      const [txList, bgList] = await Promise.all([
+        clientDb.getTransactions(user.id),
+        clientDb.getBudgets(user.id),
+      ]);
+      setTransactions(txList || []);
+      setBudgets(bgList || []);
+      setDbInfo(clientDb.getDatabaseInfo());
     } catch (err) {
-      console.warn('[Database] Sync message:', err.message);
-      const savedTx = localStorage.getItem(`finflow_tx_${user.id}`);
-      const savedBg = localStorage.getItem(`finflow_bg_${user.id}`);
-      setTransactions(savedTx ? JSON.parse(savedTx) : []);
-      setBudgets(savedBg ? JSON.parse(savedBg) : []);
+      console.warn('[Storage Error]', err);
     } finally {
       setLoadingData(false);
     }
@@ -76,105 +49,69 @@ export const FinanceProvider = ({ children }) => {
     refreshData();
   }, [isAuthenticated, user?.id]);
 
-  // Sync to local cache for offline resilience
-  useEffect(() => {
-    if (isAuthenticated && user?.id) {
-      localStorage.setItem(`finflow_tx_${user.id}`, JSON.stringify(transactions));
-      localStorage.setItem(`finflow_bg_${user.id}`, JSON.stringify(budgets));
-    }
-  }, [transactions, budgets, isAuthenticated, user?.id]);
-
   useEffect(() => {
     localStorage.setItem('finflow_currency', currency);
   }, [currency]);
 
-  // Transaction CRUD directly into MySQL
+  // Transaction CRUD
   const addTransaction = async (newTx) => {
-    const tempId = `tx_${Date.now()}`;
-    const amount = newTx.type === 'expense' ? -Math.abs(Number(newTx.amount)) : Math.abs(Number(newTx.amount));
-    const optimisticTx = {
-      ...newTx,
-      id: tempId,
-      amount,
-      createdAt: new Date().toISOString(),
-    };
-
-    setTransactions((prev) => [optimisticTx, ...prev]);
-
+    if (!user?.id) return;
     try {
-      const res = await api.createTransaction(newTx);
-      if (res.transaction) {
-        setTransactions((prev) => prev.map((t) => (t.id === tempId ? res.transaction : t)));
-      }
-      showToast(`Saved "${newTx.title}" directly to MySQL Database.`, 'success');
+      const savedTx = await clientDb.createTransaction(user.id, newTx);
+      setTransactions((prev) => [savedTx, ...prev]);
+      showToast(`Saved "${newTx.title}" successfully.`, 'success');
     } catch (err) {
-      showToast(`Saved locally (${err.message})`, 'info');
+      showToast(`Error: ${err.message}`, 'warning');
     }
   };
 
   const updateTransaction = async (id, updatedFields) => {
-    const amount = updatedFields.type === 'expense'
-      ? -Math.abs(Number(updatedFields.amount))
-      : Math.abs(Number(updatedFields.amount));
-
-    setTransactions((prev) =>
-      prev.map((tx) => (tx.id === id ? { ...tx, ...updatedFields, amount } : tx))
-    );
-
+    if (!user?.id) return;
     try {
-      await api.updateTransaction(id, updatedFields);
-      showToast('Transaction updated in MySQL.', 'info');
+      const updated = await clientDb.updateTransaction(user.id, id, updatedFields);
+      setTransactions((prev) => prev.map((t) => (t.id === id ? updated : t)));
+      showToast('Transaction updated successfully.', 'info');
     } catch (err) {
-      showToast('Updated locally.', 'info');
+      showToast(`Error: ${err.message}`, 'warning');
     }
   };
 
   const deleteTransaction = async (id) => {
-    const tx = transactions.find((t) => t.id === id);
-    setTransactions((prev) => prev.filter((t) => t.id !== id));
-
+    if (!user?.id) return;
     try {
-      await api.deleteTransaction(id);
-      showToast(`Deleted "${tx ? tx.title : 'entry'}" from MySQL.`, 'warning');
+      const tx = transactions.find((t) => t.id === id);
+      await clientDb.deleteTransaction(user.id, id);
+      setTransactions((prev) => prev.filter((t) => t.id !== id));
+      showToast(`Deleted "${tx ? tx.title : 'record'}".`, 'warning');
     } catch (err) {
-      showToast('Deleted locally.', 'warning');
+      showToast(`Error: ${err.message}`, 'warning');
     }
   };
 
-  // Budget CRUD directly into MySQL
+  // Budget CRUD
   const addBudget = async (newBudget) => {
-    const tempId = `b_${Date.now()}`;
-    const optimisticBudget = {
-      ...newBudget,
-      id: tempId,
-      allocated: Number(newBudget.allocated),
-    };
-
-    setBudgets((prev) => [...prev, optimisticBudget]);
-
+    if (!user?.id) return;
     try {
-      const res = await api.createBudget(newBudget);
-      if (res.budget) {
-        setBudgets((prev) => prev.map((b) => (b.id === tempId ? res.budget : b)));
-      }
-      showToast(`Budget limit for ${newBudget.category} saved to MySQL.`, 'success');
+      const saved = await clientDb.createBudget(user.id, newBudget);
+      setBudgets((prev) => [...prev, saved]);
+      showToast(`Budget for ${newBudget.category} created.`, 'success');
     } catch (err) {
-      showToast('Budget saved locally.', 'info');
+      showToast(`Error: ${err.message}`, 'warning');
     }
   };
 
   const deleteBudget = async (id) => {
-    setBudgets((prev) => prev.filter((b) => b.id !== id));
-
+    if (!user?.id) return;
     try {
-      await api.deleteBudget(id);
-      showToast('Budget limit removed from MySQL.', 'warning');
+      await clientDb.deleteBudget(user.id, id);
+      setBudgets((prev) => prev.filter((b) => b.id !== id));
+      showToast('Budget target removed.', 'warning');
     } catch (err) {
-      showToast('Budget removed.', 'warning');
+      showToast(`Error: ${err.message}`, 'warning');
     }
   };
 
-  // Computed Financial Summary from real MySQL records
+  // Computed Financial Summary
   const summary = useMemo(() => {
     let income = 0;
     let expense = 0;
@@ -200,7 +137,7 @@ export const FinanceProvider = ({ children }) => {
     };
   }, [transactions]);
 
-  // Dynamic Category Breakdown from real records
+  // Dynamic Category Breakdown
   const categoryBreakdown = useMemo(() => {
     const map = {};
     transactions
@@ -210,7 +147,7 @@ export const FinanceProvider = ({ children }) => {
         map[cat] = (map[cat] || 0) + Math.abs(Number(t.amount) || 0);
       });
 
-    const colors = ['#6366f1', '#0ea5e9', '#f59e0b', '#ec4899', '#10b981', '#8b5cf6', '#f43f5e', '#64748b'];
+    const colors = ['#0F0E0D', '#3A3630', '#6366f1', '#0ea5e9', '#f59e0b', '#10b981', '#ec4899', '#8b5cf6'];
     return Object.keys(map).map((cat, idx) => ({
       name: cat,
       value: Math.round(map[cat] * 100) / 100,
@@ -230,7 +167,6 @@ export const FinanceProvider = ({ children }) => {
         loadingData,
         refreshData,
         dbInfo,
-        checkDbStatus,
         addTransaction,
         updateTransaction,
         deleteTransaction,

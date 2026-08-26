@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { X, DollarSign, Tag, Calendar, CreditCard, AlignLeft } from 'lucide-react';
 import { CATEGORIES, PAYMENT_METHODS } from '../../data/mockData';
 import { useFinance } from '../../context/FinanceContext';
+import { getCurrencySymbol } from '../../utils/formatters';
 
 export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
   const { addTransaction, updateTransaction, currency } = useFinance();
+
+  const symbol = getCurrencySymbol(currency).trim();
 
   const [formData, setFormData] = useState({
     title: '',
@@ -138,7 +141,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Amount ({currency})
+                Amount ({currency} - {symbol})
               </label>
               <div className="relative">
                 <input
@@ -146,7 +149,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
                   step="any"
                   value={formData.amount}
                   onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                  placeholder="0.00"
+                  placeholder={`0.00 (${symbol})`}
                   className={`w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                     errors.amount ? 'border-rose-500' : 'border-slate-200 dark:border-slate-700'
                   }`}
