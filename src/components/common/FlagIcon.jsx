@@ -1,52 +1,101 @@
 import React from 'react';
 
 /**
- * Clean SVG Country Flag Icons for Supported Currencies
- * NO EMOJIS - 100% Vector SVG Rendering
+ * High-Definition Clean Vector Country Flag Icons
+ * Pixel-accurate SVG rendering with smooth rounded borders (NO EMOJIS)
  */
-export const FlagIcon = ({ currency = 'USD', className = 'w-4 h-3' }) => {
-  switch (currency.toUpperCase()) {
+export const FlagIcon = ({ currency = 'USD', className = 'w-5 h-3.5' }) => {
+  const code = (currency || 'USD').toUpperCase();
+
+  switch (code) {
+    case 'LKR':
+      return (
+        <svg
+          viewBox="0 0 600 300"
+          className={`${className} rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15)] border border-black/10 inline-block flex-shrink-0`}
+          aria-label="Sri Lanka Flag"
+        >
+          {/* Outer Gold Border */}
+          <rect width="600" height="300" fill="#FFBE29" />
+          
+          {/* Inner Background Area */}
+          <rect x="12" y="12" width="576" height="276" fill="#000000" />
+          
+          {/* Green Stripe */}
+          <rect x="16" y="16" width="64" height="268" fill="#00534E" />
+          
+          {/* Orange/Saffron Stripe */}
+          <rect x="84" y="16" width="64" height="268" fill="#EB7400" />
+          
+          {/* Maroon/Crimson Field */}
+          <rect x="152" y="16" width="432" height="268" fill="#8D153A" />
+          
+          {/* 4 Sacred Bo Leaves (Pipul tree leaves) */}
+          <g fill="#FFBE29">
+            {/* Top-Left */}
+            <path d="M168 32 C178 32 188 40 186 54 C174 54 168 44 168 32 Z" />
+            {/* Top-Right */}
+            <path d="M568 32 C568 44 562 54 550 54 C548 40 558 32 568 32 Z" />
+            {/* Bottom-Left */}
+            <path d="M168 268 C168 256 174 246 186 246 C188 260 178 268 168 268 Z" />
+            {/* Bottom-Right */}
+            <path d="M568 268 C558 268 548 260 550 246 C562 246 568 256 568 268 Z" />
+            
+            {/* Golden Sword Lion of Sri Lanka */}
+            <g transform="translate(320, 150) scale(0.9)">
+              {/* Lion Body & Mane */}
+              <circle cx="-10" cy="-20" r="22" />
+              <path d="M-30 0 Q-40 20 -20 40 Q10 45 30 30 Q40 10 30 -10 Q10 -30 -10 -20 Z" />
+              <path d="M-35 -10 Q-50 -25 -30 -35 Q-15 -35 -10 -25 Z" />
+              {/* Head & Face */}
+              <circle cx="-35" cy="-25" r="14" />
+              <circle cx="-42" cy="-27" r="3.5" fill="#8D153A" />
+              <path d="M-45 -22 Q-38 -18 -32 -22" stroke="#8D153A" strokeWidth="2" fill="none" />
+              {/* Forelegs */}
+              <path d="M-25 30 L-25 60 L-15 60 L-15 35 Z" />
+              <path d="M0 30 L0 60 L10 60 L10 35 Z" />
+              {/* Hindlegs */}
+              <path d="M20 30 L20 60 L30 60 L30 35 Z" />
+              {/* Tail with Tuft */}
+              <path d="M30 10 Q50 0 50 -20 Q48 -35 38 -30 Q42 -15 30 -5 Z" />
+              <circle cx="38" cy="-30" r="7" />
+              {/* Right Foreleg holding the Sword */}
+              <path d="M-35 -5 Q-45 10 -35 20 Q-25 15 -30 0 Z" />
+              {/* The Royal Sword (Kastane) */}
+              <rect x="-42" y="-60" width="5" height="65" rx="2" />
+              <rect x="-52" y="-2" width="25" height="5" rx="2" />
+              <circle cx="-39.5" cy="8" r="4" />
+            </g>
+          </g>
+        </svg>
+      );
+
     case 'USD':
       return (
         <svg
-          viewBox="0 0 640 480"
-          className={`${className} rounded-[2px] shadow-sm inline-block flex-shrink-0`}
+          viewBox="0 0 741 390"
+          className={`${className} rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15)] border border-black/10 inline-block flex-shrink-0`}
           aria-label="United States Flag"
         >
-          <g fillRule="evenodd">
-            <path fill="#bd3d44" d="M0 0h640v480H0z" />
-            <path stroke="#fff" strokeWidth="37" d="M0 55.5h640M0 129.5h640M0 203.5h640M0 277.5h640M0 351.5h640M0 425.5h640" />
-            <path fill="#192f5d" d="M0 0h260v259H0z" />
-            {/* Stars grid pattern */}
-            <g fill="#fff">
-              <circle cx="30" cy="28" r="7" />
-              <circle cx="80" cy="28" r="7" />
-              <circle cx="130" cy="28" r="7" />
-              <circle cx="180" cy="28" r="7" />
-              <circle cx="230" cy="28" r="7" />
-              <circle cx="55" cy="65" r="7" />
-              <circle cx="105" cy="65" r="7" />
-              <circle cx="155" cy="65" r="7" />
-              <circle cx="205" cy="65" r="7" />
-              <circle cx="30" cy="102" r="7" />
-              <circle cx="80" cy="102" r="7" />
-              <circle cx="130" cy="102" r="7" />
-              <circle cx="180" cy="102" r="7" />
-              <circle cx="230" cy="102" r="7" />
-              <circle cx="55" cy="139" r="7" />
-              <circle cx="105" cy="139" r="7" />
-              <circle cx="155" cy="139" r="7" />
-              <circle cx="205" cy="139" r="7" />
-              <circle cx="30" cy="176" r="7" />
-              <circle cx="80" cy="176" r="7" />
-              <circle cx="130" cy="176" r="7" />
-              <circle cx="180" cy="176" r="7" />
-              <circle cx="230" cy="176" r="7" />
-              <circle cx="55" cy="213" r="7" />
-              <circle cx="105" cy="213" r="7" />
-              <circle cx="155" cy="213" r="7" />
-              <circle cx="205" cy="213" r="7" />
-            </g>
+          {/* 13 Stripes */}
+          <rect width="741" height="390" fill="#B22234" />
+          <path stroke="#FFFFFF" strokeWidth="30" d="M0 45h741M0 105h741M0 165h741M0 225h741M0 285h741M0 345h741" />
+          
+          {/* Blue Canton */}
+          <rect width="296.4" height="210" fill="#3C3B6E" />
+          
+          {/* 50 Stars Matrix */}
+          <g fill="#FFFFFF">
+            {[24, 73, 122, 171, 220, 269].map((x) =>
+              [21, 63, 105, 147, 189].map((y) => (
+                <circle key={`s1-${x}-${y}`} cx={x} cy={y} r="6" />
+              ))
+            )}
+            {[48.5, 97.5, 146.5, 195.5, 244.5].map((x) =>
+              [42, 84, 126, 168].map((y) => (
+                <circle key={`s2-${x}-${y}`} cx={x} cy={y} r="6" />
+              ))
+            )}
           </g>
         </svg>
       );
@@ -54,26 +103,17 @@ export const FlagIcon = ({ currency = 'USD', className = 'w-4 h-3' }) => {
     case 'EUR':
       return (
         <svg
-          viewBox="0 0 640 480"
-          className={`${className} rounded-[2px] shadow-sm inline-block flex-shrink-0`}
+          viewBox="0 0 600 400"
+          className={`${className} rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15)] border border-black/10 inline-block flex-shrink-0`}
           aria-label="European Union Flag"
         >
-          <path fill="#003399" d="M0 0h640v480H0z" />
-          <g fill="#ffcc00" transform="translate(320 240)">
-            <g id="eur-star">
-              <polygon points="0,-120 14,-80 56,-80 22,-56 36,-14 0,-38 -36,-14 -22,-56 -56,-80 -14,-80" transform="scale(0.35)" />
-            </g>
-            <use href="#eur-star" transform="rotate(30)" />
-            <use href="#eur-star" transform="rotate(60)" />
-            <use href="#eur-star" transform="rotate(90)" />
-            <use href="#eur-star" transform="rotate(120)" />
-            <use href="#eur-star" transform="rotate(150)" />
-            <use href="#eur-star" transform="rotate(180)" />
-            <use href="#eur-star" transform="rotate(210)" />
-            <use href="#eur-star" transform="rotate(240)" />
-            <use href="#eur-star" transform="rotate(270)" />
-            <use href="#eur-star" transform="rotate(300)" />
-            <use href="#eur-star" transform="rotate(330)" />
+          <rect width="600" height="400" fill="#003399" />
+          <g fill="#FFCC00" transform="translate(300, 200)">
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <g key={`star-${deg}`} transform={`rotate(${deg}) translate(0, -110)`}>
+                <polygon points="0,-12 3.7,-3.7 12.6,-3.7 5.4,1.5 8.1,9.7 0,4.5 -8.1,9.7 -5.4,1.5 -12.6,-3.7 -3.7,-3.7" />
+              </g>
+            ))}
           </g>
         </svg>
       );
@@ -81,56 +121,28 @@ export const FlagIcon = ({ currency = 'USD', className = 'w-4 h-3' }) => {
     case 'GBP':
       return (
         <svg
-          viewBox="0 0 640 480"
-          className={`${className} rounded-[2px] shadow-sm inline-block flex-shrink-0`}
+          viewBox="0 0 600 300"
+          className={`${className} rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.15)] border border-black/10 inline-block flex-shrink-0`}
           aria-label="United Kingdom Flag"
         >
-          <path fill="#012169" d="M0 0h640v480H0z" />
-          <path stroke="#fff" strokeWidth="60" d="M0 0l640 480M640 0L0 480" />
-          <path stroke="#c8102e" strokeWidth="35" d="M0 0l640 480M640 0L0 480" />
-          <path stroke="#fff" strokeWidth="100" d="M320 0v480M0 240h640" />
-          <path stroke="#c8102e" strokeWidth="60" d="M320 0v480M0 240h640" />
-        </svg>
-      );
-
-    case 'LKR':
-      return (
-        <svg
-          viewBox="0 0 640 320"
-          className={`${className} rounded-[2px] shadow-sm inline-block flex-shrink-0`}
-          aria-label="Sri Lanka Flag"
-        >
-          {/* Gold border */}
-          <rect width="640" height="320" fill="#FFBE29" />
-          {/* Inner background */}
-          <rect x="18" y="18" width="604" height="284" fill="#000" />
-          {/* Green vertical stripe */}
-          <rect x="24" y="24" width="70" height="272" fill="#005A36" />
-          {/* Orange/Saffron vertical stripe */}
-          <rect x="100" y="24" width="70" height="272" fill="#EB7B12" />
-          {/* Maroon field for Lion */}
-          <rect x="176" y="24" width="446" height="272" fill="#8D153A" />
-          {/* Bo leaves in 4 corners of the maroon field */}
-          <g fill="#FFBE29">
-            <path d="M196 44 c12 0 20 8 20 20 c-12 0 -20 -8 -20 -20z" />
-            <path d="M602 44 c-12 0 -20 8 -20 20 c12 0 20 -8 20 -20z" />
-            <path d="M196 276 c12 0 20 -8 20 -20 c-12 0 -20 8 -20 20z" />
-            <path d="M602 276 c-12 0 -20 -8 -20 -20 c12 0 20 8 20 20z" />
-            {/* Stylized Golden Sword Lion */}
-            <path d="M400 110 h60 l20 -30 l15 20 l-15 10 h-30 l20 40 l-15 30 l30 20 l-20 20 l-40 -15 l-20 20 h-40 l15 -35 l-30 -15 l10 -35 l35 -10z" />
-            <rect x="425" y="80" width="8" height="75" rx="3" />
-            <circle cx="429" cy="74" r="6" />
-            <circle cx="370" cy="130" r="14" />
-          </g>
+          {/* Blue Background */}
+          <rect width="600" height="300" fill="#012169" />
+          {/* White St Andrew's Saltire */}
+          <path d="M0 0 L600 300 M600 0 L0 300" stroke="#FFFFFF" strokeWidth="60" />
+          {/* Red St Patrick's Saltire */}
+          <path d="M0 0 L300 150 M600 300 L300 150 M600 0 L300 150 M0 300 L300 150" stroke="#C8102E" strokeWidth="20" />
+          {/* White St George's Cross */}
+          <path d="M300 0 V300 M0 150 H600" stroke="#FFFFFF" strokeWidth="100" />
+          {/* Red St George's Cross */}
+          <path d="M300 0 V300 M0 150 H600" stroke="#C8102E" strokeWidth="60" />
         </svg>
       );
 
     default:
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="10" strokeWidth="2" />
-          <path d="M12 6v12M6 12h12" strokeWidth="2" />
-        </svg>
+        <div className={`${className} rounded bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[9px] font-extrabold text-slate-600 dark:text-slate-300`}>
+          {code}
+        </div>
       );
   }
 };
