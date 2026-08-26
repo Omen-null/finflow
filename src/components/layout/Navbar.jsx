@@ -47,12 +47,12 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab, openProfile }
   const pageLabel = TAB_LABELS[activeTab] || 'Overview';
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-[#F5F0EA]/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-[#E8E2DA] dark:border-white/8 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 h-16 bg-[#F5F0EA]/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-[#E8E2DA] dark:border-white/10 flex items-center justify-between px-4 sm:px-6 lg:px-8">
       {/* Left: hamburger (mobile) + page title (desktop) */}
       <div className="flex items-center gap-3">
         <button
           onClick={() => setIsMobileOpen(true)}
-          className="lg:hidden p-2 rounded-xl text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-white/8 transition-colors"
+          className="lg:hidden p-2 rounded-xl text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-[#252525] transition-colors"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5" />
@@ -81,17 +81,17 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab, openProfile }
         {/* Export CSV */}
         <button
           onClick={handleExport}
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#3A3630] dark:text-[#9B9289] bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl hover:bg-[#F5F0EA] dark:hover:bg-white/8 shadow-card transition-all"
+          className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#3A3630] dark:text-[#FBF9F6] bg-white dark:bg-[#181818] border border-[#E8E2DA] dark:border-white/10 rounded-xl hover:bg-[#F5F0EA] dark:hover:bg-[#252525] shadow-card transition-all"
           title="Export to CSV"
         >
-          <Download className="w-3.5 h-3.5" />
+          <Download className="w-3.5 h-3.5 text-[#9B9289]" />
           <span>Export</span>
         </button>
 
         {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-xl text-[#9B9289] hover:bg-white dark:hover:bg-white/8 border border-transparent hover:border-[#E8E2DA] dark:hover:border-white/10 transition-all shadow-sm"
+          className="p-2 rounded-xl text-[#9B9289] hover:bg-white dark:hover:bg-[#252525] border border-transparent hover:border-[#E8E2DA] dark:hover:border-white/10 transition-all shadow-sm"
           title="Toggle Theme"
           aria-label="Toggle Theme"
         >
@@ -104,7 +104,7 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab, openProfile }
 
         {/* User avatar or profile opener */}
         {isAuthenticated && (
-          <div className="flex items-center gap-1.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl pl-1.5 pr-1.5 py-1 shadow-card">
+          <div className="flex items-center gap-1.5 bg-white dark:bg-[#181818] border border-[#E8E2DA] dark:border-white/10 rounded-xl pl-1.5 pr-1.5 py-1 shadow-card">
             <button
               type="button"
               onClick={openProfile}

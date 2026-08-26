@@ -52,14 +52,14 @@ export const Sidebar = ({
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#FBF9F6] dark:bg-[#141414] border-r border-[#E8E2DA] dark:border-white/8 select-none">
+    <div className="flex flex-col h-full bg-[#FBF9F6] dark:bg-[#141414] border-r border-[#E8E2DA] dark:border-white/10 select-none">
       {/* Brand logo */}
       <div className="p-6 pb-5 flex items-center justify-between">
         <FinFlowLogo />
         {/* Mobile close button */}
         <button
           onClick={() => setIsMobileOpen(false)}
-          className="lg:hidden p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+          className="lg:hidden p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-[#252525] transition-colors"
           aria-label="Close sidebar"
         >
           <X className="w-5 h-5" />
@@ -82,7 +82,7 @@ export const Sidebar = ({
               className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl font-extrabold text-sm transition-all duration-150 ${
                 isActive
                   ? 'bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] shadow-sidebar-link'
-                  : 'text-[#3A3630] dark:text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-white/6 hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6]'
+                  : 'text-[#3A3630] dark:text-[#A39B92] hover:bg-[#EDE8E1] dark:hover:bg-[#222222] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6]'
               }`}
             >
               <Icon
@@ -98,7 +98,7 @@ export const Sidebar = ({
           <p className="label-xs px-3 mb-3">Preferences</p>
           <button
             onClick={() => { openSettings(); setIsMobileOpen(false); }}
-            className="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl font-bold text-sm text-[#3A3630] dark:text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-white/6 hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] transition-all duration-150"
+            className="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl font-bold text-sm text-[#3A3630] dark:text-[#A39B92] hover:bg-[#EDE8E1] dark:hover:bg-[#222222] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] transition-all duration-150"
           >
             <Settings className="w-4.5 h-4.5 text-[#9B9289]" strokeWidth={2} />
             <span>Settings</span>
@@ -108,13 +108,13 @@ export const Sidebar = ({
 
       {/* Database status pill - dynamically showing .env database */}
       <div className="px-3 pb-3">
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#F5F0EA] dark:bg-[#202020] border border-[#E8E2DA] dark:border-white/10">
           <span className="w-2 h-2 rounded-full flex-shrink-0 bg-emerald-500 shadow-sm shadow-emerald-500/50 animate-pulse" />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold text-[#0F0E0D] dark:text-[#FBF9F6] truncate">
               MySQL Connected
             </p>
-            <p className="text-[10px] text-[#9B9289] truncate">
+            <p className="text-[10px] text-[#9B9289] dark:text-[#A39B92] truncate">
               {dbInfo?.database || 's40_pg2'} • {dbInfo?.host || 'db.noctiscloud.com'}
             </p>
           </div>
@@ -123,7 +123,7 @@ export const Sidebar = ({
       </div>
 
       {/* User card (clickable to edit profile) */}
-      <div className="p-3 border-t border-[#E8E2DA] dark:border-white/8">
+      <div className="p-3 border-t border-[#E8E2DA] dark:border-white/10">
         {isAuthenticated ? (
           <div className="flex items-center gap-3">
             {/* Avatar */}
@@ -147,7 +147,7 @@ export const Sidebar = ({
               <p className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] truncate leading-tight">
                 {user.name}
               </p>
-              <p className="text-[11px] text-[#9B9289] truncate leading-tight">
+              <p className="text-[11px] text-[#9B9289] dark:text-[#A39B92] truncate leading-tight">
                 {user.email}
               </p>
             </button>

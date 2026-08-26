@@ -58,7 +58,7 @@ export const RevenueChart = () => {
           </h2>
         </div>
 
-        <div className="inline-flex bg-[#F5F0EA] dark:bg-white/10 p-1 rounded-xl text-xs font-extrabold self-start sm:self-auto border border-[#E8E2DA] dark:border-white/10">
+        <div className="inline-flex bg-[#F5F0EA] dark:bg-[#202020] p-1 rounded-xl text-xs font-extrabold self-start sm:self-auto border border-[#E8E2DA] dark:border-white/10">
           {['1M', '3M', '6M', '1Y'].map((tab) => (
             <button
               key={tab}

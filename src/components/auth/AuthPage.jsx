@@ -75,7 +75,7 @@ export const AuthPage = () => {
         {/* Card Container */}
         <div className="lustre-card p-6 space-y-5">
           {/* Tab Switcher (Sign In / Register) */}
-          <div className="grid grid-cols-2 gap-1 p-1 bg-[#F5F0EA] dark:bg-white/6 rounded-2xl">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-[#F5F0EA] dark:bg-[#222222] rounded-2xl border border-transparent dark:border-white/5">
             <button
               type="button"
               onClick={() => { setMode('login'); setError(''); }}
@@ -112,7 +112,7 @@ export const AuthPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+                <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative flex items-center">
@@ -125,14 +125,14 @@ export const AuthPage = () => {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Silva"
                     required
-                    className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
+                    className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Email Address
               </label>
               <div className="relative flex items-center">
@@ -145,13 +145,13 @@ export const AuthPage = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@email.com"
                   required
-                  className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
+                  className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Password
               </label>
               <div className="relative flex items-center">
@@ -164,7 +164,7 @@ export const AuthPage = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 6 characters"
                   required
-                  className="w-full pl-11 pr-10 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
+                  className="w-full pl-11 pr-10 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                 />
                 <button
                   type="button"
@@ -198,7 +198,7 @@ export const AuthPage = () => {
           </form>
 
           {/* Security badge footer */}
-          <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#9B9289] border-t border-[#E8E2DA]/60 dark:border-white/6">
+          <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#9B9289] border-t border-[#E8E2DA]/60 dark:border-white/10">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
             <span>Encrypted Local Storage • 100% Offline Ready</span>
           </div>

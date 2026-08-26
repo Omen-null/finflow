@@ -44,7 +44,7 @@ export const StatCard = ({ title, value, change, isPositive, icon: Icon, feature
   return (
     <div className="lustre-card p-5">
       <div className="flex items-start justify-between mb-5">
-        <div className="w-10 h-10 rounded-2xl bg-[#F5F0EA] dark:bg-white/10 border border-[#E8E2DA]/60 dark:border-white/10 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-2xl bg-[#F5F0EA] dark:bg-[#222222] border border-[#E8E2DA]/60 dark:border-white/10 flex items-center justify-center">
           <Icon className="w-5 h-5 text-[#0F0E0D] dark:text-[#FBF9F6]" strokeWidth={2.2} />
         </div>
         {change && (

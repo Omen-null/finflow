@@ -32,7 +32,7 @@ export const CurrencyDropdown = ({ compact = false }) => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] shadow-card hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-all"
+        className="inline-flex items-center gap-2 px-3 py-2 bg-white dark:bg-[#181818] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] shadow-card hover:bg-[#F5F0EA] dark:hover:bg-[#252525] transition-all"
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
@@ -43,7 +43,7 @@ export const CurrencyDropdown = ({ compact = false }) => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1.5 w-52 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 shadow-2xl z-50 p-1.5 animate-slide-up space-y-0.5">
+        <div className="absolute right-0 mt-1.5 w-52 rounded-2xl bg-white dark:bg-[#181818] border border-[#E8E2DA] dark:border-white/10 shadow-2xl z-50 p-1.5 animate-slide-up space-y-0.5">
           <p className="label-xs px-2.5 py-1.5 text-[9px]">Select Currency</p>
           {CURRENCIES.map((item) => {
             const isSelected = item.code === currency;
@@ -58,14 +58,14 @@ export const CurrencyDropdown = ({ compact = false }) => {
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                   isSelected
                     ? 'bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] shadow-sm'
-                    : 'text-[#3A3630] dark:text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/6 hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6]'
+                    : 'text-[#3A3630] dark:text-[#FBF9F6] hover:bg-[#F5F0EA] dark:hover:bg-[#252525] hover:text-[#0F0E0D]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <FlagIcon currency={item.code} className="w-5 h-3.5 shadow-sm" />
                   <div className="text-left">
                     <span className="block leading-tight">{item.code}</span>
-                    <span className={`text-[10px] block font-medium leading-tight ${isSelected ? 'opacity-80' : 'text-[#9B9289]'}`}>
+                    <span className={`text-[10px] block font-medium leading-tight ${isSelected ? 'opacity-80' : 'text-[#9B9289] dark:text-[#A39B92]'}`}>
                       {item.name}
                     </span>
                   </div>

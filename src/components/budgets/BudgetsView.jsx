@@ -37,20 +37,20 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
       </div>
 
       {/* Summary Banner */}
-      <div className="bg-[#0F0E0D] text-[#FBF9F6] rounded-3xl p-6 shadow-hero">
+      <div className="bg-[#0F0E0D] text-[#FBF9F6] rounded-3xl p-6 shadow-hero border border-black dark:border-white/10">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div>
-            <span className="label-xs text-[#9B9289]">Total Budget Pool</span>
+            <span className="label-xs text-[#9B9289] dark:text-[#A39B92]">Total Budget Pool</span>
             <p className="text-2xl sm:text-3xl font-extrabold mt-1">{formatCurrency(totalBudgeted, currency)}</p>
           </div>
           <div>
-            <span className="label-xs text-[#9B9289]">Total Spent to Date</span>
+            <span className="label-xs text-[#9B9289] dark:text-[#A39B92]">Total Spent to Date</span>
             <p className="text-2xl sm:text-3xl font-extrabold mt-1">
               {formatCurrency(totalSpentAcrossBudgets, currency)}
             </p>
           </div>
           <div>
-            <span className="label-xs text-[#9B9289]">Budget Allocation</span>
+            <span className="label-xs text-[#9B9289] dark:text-[#A39B92]">Budget Allocation</span>
             <p className="text-2xl sm:text-3xl font-extrabold mt-1 text-[#C4FB6D]">
               {totalBudgeted > 0
                 ? `${Math.round((totalSpentAcrossBudgets / totalBudgeted) * 100)}% Used`
@@ -67,7 +67,7 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
             <Target className="w-7 h-7" strokeWidth={2.2} />
           </div>
           <h3 className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">No budget limits created yet</h3>
-          <p className="text-xs text-[#9B9289] mt-1 font-medium">Add category spending targets to track real-time thresholds in MySQL.</p>
+          <p className="text-xs text-[#9B9289] dark:text-[#A39B92] mt-1 font-medium">Add category spending targets to track real-time thresholds in MySQL.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -97,7 +97,7 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
                     </button>
                   </div>
 
-                  <div className="flex items-baseline justify-between text-xs text-[#9B9289] mb-2 font-semibold">
+                  <div className="flex items-baseline justify-between text-xs text-[#9B9289] dark:text-[#A39B92] mb-2 font-semibold">
                     <span>
                       Spent:{' '}
                       <strong className={isOver ? 'text-rose-500' : 'text-[#0F0E0D] dark:text-[#FBF9F6]'}>
@@ -108,7 +108,7 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full bg-[#F5F0EA] dark:bg-white/8 h-2.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#F5F0EA] dark:bg-[#252525] h-2.5 rounded-full overflow-hidden border border-transparent dark:border-white/5">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isOver ? 'bg-rose-500' : isNear ? 'bg-amber-500' : 'bg-[#0F0E0D] dark:bg-[#FBF9F6]'
@@ -119,8 +119,8 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
                 </div>
 
                 {/* Status footer */}
-                <div className="flex items-center justify-between text-xs pt-2.5 border-t border-[#E8E2DA]/60 dark:border-white/6 font-semibold">
-                  <span className="text-[#9B9289]">{budget.period || 'Monthly'}</span>
+                <div className="flex items-center justify-between text-xs pt-2.5 border-t border-[#E8E2DA]/60 dark:border-white/10 font-semibold">
+                  <span className="text-[#9B9289] dark:text-[#A39B92]">{budget.period || 'Monthly'}</span>
                   {isOver ? (
                     <span className="inline-flex items-center gap-1 text-rose-500 font-extrabold text-[11px]">
                       <AlertCircle className="w-3.5 h-3.5" /> Exceeded by {formatCurrency(spent - allocated, currency)}

@@ -27,13 +27,13 @@ export const BudgetModal = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/50 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#1A1A1A] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[#181818] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/8">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/10">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
               <Target className="w-5 h-5" strokeWidth={2.5} />
@@ -45,7 +45,7 @@ export const BudgetModal = ({ isOpen, onClose }) => {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-[#252525] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -55,17 +55,17 @@ export const BudgetModal = ({ isOpen, onClose }) => {
         <div className="p-6 max-h-60 overflow-y-auto space-y-3">
           <h4 className="label-xs">Active Limits in MySQL</h4>
           {budgets.length === 0 ? (
-            <p className="text-xs text-[#9B9289] text-center py-4">No budget limits active. Create one below.</p>
+            <p className="text-xs text-[#9B9289] dark:text-[#A39B92] text-center py-4">No budget limits active. Create one below.</p>
           ) : (
             <div className="space-y-2">
               {budgets.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF9F6] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF9F6] dark:bg-[#222222] border border-[#E8E2DA] dark:border-white/10"
                 >
                   <div>
                     <p className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{b.category}</p>
-                    <p className="text-[11px] text-[#9B9289] font-semibold">
+                    <p className="text-[11px] text-[#9B9289] dark:text-[#A39B92] font-semibold">
                       Limit: {formatCurrency(b.allocated, currency)} / {b.period || 'Monthly'}
                     </p>
                   </div>
@@ -82,7 +82,7 @@ export const BudgetModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Add New Budget */}
-        <form onSubmit={handleAdd} className="p-6 bg-[#F5F0EA] dark:bg-white/5 border-t border-[#E8E2DA] dark:border-white/8 space-y-3">
+        <form onSubmit={handleAdd} className="p-6 bg-[#F5F0EA] dark:bg-[#1E1E1E] border-t border-[#E8E2DA] dark:border-white/10 space-y-3">
           <h4 className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
             Set New Category Limit
           </h4>
@@ -90,10 +90,10 @@ export const BudgetModal = ({ isOpen, onClose }) => {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="px-3.5 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer"
+              className="px-3.5 py-2.5 bg-white dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 cursor-pointer"
             >
               {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
+                <option key={c} value={c} className="bg-white dark:bg-[#141414] text-[#0F0E0D] dark:text-[#FBF9F6]">
                   {c}
                 </option>
               ))}
@@ -101,7 +101,7 @@ export const BudgetModal = ({ isOpen, onClose }) => {
 
             <div className="relative flex items-center">
               <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
-                <span className="text-[11px] font-extrabold px-1.5 py-0.5 rounded-lg bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA] dark:border-white/10">
+                <span className="text-[11px] font-extrabold px-1.5 py-0.5 rounded-lg bg-[#F5F0EA] dark:bg-[#252525] text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA] dark:border-white/10">
                   {symbol}
                 </span>
               </div>
@@ -113,7 +113,7 @@ export const BudgetModal = ({ isOpen, onClose }) => {
                 min="1"
                 step="any"
                 required
-                className="w-full pl-14 pr-3 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                className="w-full pl-14 pr-3 py-2.5 bg-white dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
               />
             </div>
           </div>

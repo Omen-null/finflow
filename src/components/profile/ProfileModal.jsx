@@ -117,15 +117,15 @@ export const ProfileModal = ({ isOpen, onClose }) => {
     .toUpperCase();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/50 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#1A1A1A] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[#181818] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/8">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6]">
+            <div className="p-2 rounded-xl bg-[#F5F0EA] dark:bg-[#252525] text-[#0F0E0D] dark:text-[#FBF9F6]">
               <User className="w-5 h-5" strokeWidth={2} />
             </div>
             <div>
@@ -137,7 +137,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-[#252525] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -153,7 +153,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
           )}
 
           {/* Avatar Section */}
-          <div className="p-4 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#F5F0EA] dark:bg-[#222222] border border-[#E8E2DA] dark:border-white/10 space-y-3">
             <label className="label-xs block">Profile Picture / Avatar</label>
             <div className="flex items-center gap-4">
               {/* Avatar Preview */}
@@ -208,7 +208,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Avatar presets */}
-            <div className="pt-2 border-t border-[#E8E2DA]/60 dark:border-white/6">
+            <div className="pt-2 border-t border-[#E8E2DA]/60 dark:border-white/10">
               <span className="text-[10px] text-[#9B9289] font-bold block mb-2">Or choose a preset:</span>
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {AVATAR_PRESETS.map((presetUrl, idx) => (
@@ -232,7 +232,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
           {/* Name & Email Field */}
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Full Name
               </label>
               <div className="relative flex items-center">
@@ -245,13 +245,13 @@ export const ProfileModal = ({ isOpen, onClose }) => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Full Name"
                   required
-                  className="w-full pl-10 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Email Address (Account ID)
               </label>
               <div className="relative flex items-center">
@@ -262,14 +262,14 @@ export const ProfileModal = ({ isOpen, onClose }) => {
                   type="email"
                   value={user.email}
                   disabled
-                  className="w-full pl-10 pr-4 py-2.5 bg-[#F5F0EA]/60 dark:bg-white/4 border border-[#E8E2DA] dark:border-white/8 rounded-xl text-xs font-medium text-[#9B9289] cursor-not-allowed"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#F5F0EA]/60 dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-medium text-[#9B9289] cursor-not-allowed"
                 />
               </div>
             </div>
           </div>
 
           {/* Change Password Section */}
-          <div className="p-4 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#F5F0EA] dark:bg-[#222222] border border-[#E8E2DA] dark:border-white/10 space-y-3">
             <div className="flex items-center justify-between">
               <label className="label-xs block">Change Password (Optional)</label>
               <button
@@ -283,7 +283,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#9B9289] mb-1">
+              <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#A39B92] mb-1">
                 Current Password
               </label>
               <div className="relative flex items-center">
@@ -295,14 +295,14 @@ export const ProfileModal = ({ isOpen, onClose }) => {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current password"
-                  className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                  className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#9B9289] mb-1">
+                <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#A39B92] mb-1">
                   New Password
                 </label>
                 <input
@@ -310,12 +310,12 @@ export const ProfileModal = ({ isOpen, onClose }) => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Min. 6 characters"
-                  className="w-full px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#9B9289] mb-1">
+                <label className="block text-[11px] font-bold text-[#3A3630] dark:text-[#A39B92] mb-1">
                   Confirm New Password
                 </label>
                 <input
@@ -323,7 +323,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
                 />
               </div>
             </div>

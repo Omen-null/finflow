@@ -73,13 +73,13 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/50 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0E0D]/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#1A1A1A] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-white dark:bg-[#181818] rounded-3xl border border-[#E8E2DA] dark:border-white/10 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/8">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/10">
           <div>
             <p className="label-xs mb-0.5">Ledger Entry</p>
             <h3 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
@@ -88,7 +88,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+            className="p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-[#252525] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -97,7 +97,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {/* Type Toggle (Income / Expense) */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F5F0EA] dark:bg-white/6 rounded-2xl">
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F5F0EA] dark:bg-[#222222] rounded-2xl border border-transparent dark:border-white/5">
             <button
               type="button"
               onClick={() => setFormData({ ...formData, type: 'expense' })}
@@ -127,7 +127,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
           {/* Title & Amount Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Vendor / Description
               </label>
               <input
@@ -135,7 +135,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g. AWS Cloud Hosting"
-                className={`w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 ${
+                className={`w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 ${
                   errors.title ? 'border-rose-500' : 'border-[#E8E2DA] dark:border-white/10'
                 }`}
               />
@@ -143,12 +143,12 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Amount ({currency})
               </label>
               <div className="relative flex items-center">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA] dark:border-white/10">
+                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-[#F5F0EA] dark:bg-[#252525] text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA] dark:border-white/10">
                     {symbol}
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
                   value={formData.amount}
                   onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                   placeholder="0.00"
-                  className={`w-full pl-16 pr-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border rounded-xl text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 ${
+                  className={`w-full pl-16 pr-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border rounded-xl text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 ${
                     errors.amount ? 'border-rose-500' : 'border-[#E8E2DA] dark:border-white/10'
                   }`}
                 />
@@ -170,16 +170,16 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
           {/* Category & Payment Method */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Category
               </label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 cursor-pointer"
               >
                 {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
+                  <option key={cat} value={cat} className="bg-white dark:bg-[#141414] text-[#0F0E0D] dark:text-[#FBF9F6]">
                     {cat}
                   </option>
                 ))}
@@ -187,16 +187,16 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Payment Channel
               </label>
               <select
                 value={formData.paymentMethod}
                 onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 cursor-pointer"
               >
                 {PAYMENT_METHODS.map((method) => (
-                  <option key={method} value={method}>
+                  <option key={method} value={method} className="bg-white dark:bg-[#141414] text-[#0F0E0D] dark:text-[#FBF9F6]">
                     {method}
                   </option>
                 ))}
@@ -207,19 +207,19 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
           {/* Date & Notes */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Transaction Date
               </label>
               <input
                 type="date"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#A39B92] mb-1.5">
                 Optional Notes
               </label>
               <input
@@ -227,13 +227,13 @@ export const TransactionModal = ({ isOpen, onClose, transactionToEdit }) => {
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 placeholder="Invoice # or description"
-                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+                className="w-full px-3.5 py-2.5 bg-[#FBF9F6] dark:bg-[#141414] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10"
               />
             </div>
           </div>
 
           {/* Footer Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E8E2DA] dark:border-white/8">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E8E2DA] dark:border-white/10">
             <button
               type="button"
               onClick={onClose}

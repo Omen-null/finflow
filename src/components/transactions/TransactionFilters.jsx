@@ -41,9 +41,9 @@ export const TransactionFilters = ({
             onChange={(e) => setSelectedType(e.target.value)}
             className="bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 text-xs font-extrabold text-[#3A3630] dark:text-[#FBF9F6] rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer shadow-sm"
           >
-            <option value="all">All Types</option>
-            <option value="income">Income (+)</option>
-            <option value="expense">Expense (-)</option>
+            <option value="all" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">All Types</option>
+            <option value="income" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">Income (+)</option>
+            <option value="expense" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">Expense (-)</option>
           </select>
 
           {/* Category Filter */}
@@ -52,9 +52,9 @@ export const TransactionFilters = ({
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 text-xs font-extrabold text-[#3A3630] dark:text-[#FBF9F6] rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer shadow-sm truncate"
           >
-            <option value="all">All Categories</option>
+            <option value="all" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">All Categories</option>
             {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
+              <option key={cat} value={cat} className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">
                 {cat}
               </option>
             ))}
@@ -66,10 +66,10 @@ export const TransactionFilters = ({
             onChange={(e) => setSelectedDateRange(e.target.value)}
             className="col-span-2 sm:col-span-1 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 text-xs font-extrabold text-[#3A3630] dark:text-[#FBF9F6] rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer shadow-sm"
           >
-            <option value="all">All Time</option>
-            <option value="last7">Last 7 Days</option>
-            <option value="last30">Last 30 Days</option>
-            <option value="thisMonth">This Month</option>
+            <option value="all" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">All Time</option>
+            <option value="last7" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">Last 7 Days</option>
+            <option value="last30" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">Last 30 Days</option>
+            <option value="thisMonth" className="bg-white dark:bg-[#1A1A1A] text-[#0F0E0D] dark:text-[#FBF9F6]">This Month</option>
           </select>
 
           {/* Reset Filters button */}

@@ -24,6 +24,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
 } from 'lucide-react';
+import { VendorIcon } from '../common/VendorIcon';
 
 export const AnalyticsView = () => {
   const { transactions, summary, currency } = useFinance();
@@ -184,7 +185,7 @@ export const AnalyticsView = () => {
         </div>
 
         {/* Range switcher */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#F5F0EA] dark:bg-white/6 rounded-2xl self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-[#F5F0EA] dark:bg-[#202020] rounded-2xl self-start sm:self-auto border border-[#E8E2DA] dark:border-white/10">
           <button
             type="button"
             onClick={() => setTimeRange('6m')}
@@ -243,7 +244,7 @@ export const AnalyticsView = () => {
               currency
             )}
           </p>
-          <p className="text-xs text-[#9B9289] mt-1 font-semibold">
+          <p className="text-xs text-[#9B9289] dark:text-[#A39B92] mt-1 font-semibold">
             Across {summary.transactionCount} records in MySQL
           </p>
         </div>
@@ -267,7 +268,7 @@ export const AnalyticsView = () => {
       {/* Advanced Revenue vs Operating Costs Chart */}
       <div className="lustre-card p-6 space-y-6">
         {/* Chart Controls & Title */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E2DA] dark:border-white/8 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E2DA] dark:border-white/10 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0F0E0D] dark:bg-[#FBF9F6] animate-pulse" />
@@ -275,13 +276,13 @@ export const AnalyticsView = () => {
                 Revenue vs Operating Costs
               </h2>
             </div>
-            <p className="text-xs text-[#9B9289] mt-0.5 font-medium">
+            <p className="text-xs text-[#9B9289] dark:text-[#A39B92] mt-0.5 font-medium">
               Gross inflow volume vs operational expenditure metrics
             </p>
           </div>
 
-          {/* Chart Type Segmented Switcher (Double Rounded Bars vs Gradient Area Spline) */}
-          <div className="flex items-center gap-1.5 p-1 bg-[#F5F0EA] dark:bg-white/6 rounded-2xl self-start sm:self-auto">
+          {/* Chart Type Segmented Switcher */}
+          <div className="flex items-center gap-1.5 p-1 bg-[#F5F0EA] dark:bg-[#202020] rounded-2xl self-start sm:self-auto border border-[#E8E2DA] dark:border-white/10">
             <button
               type="button"
               onClick={() => setChartType('bars')}
@@ -331,9 +332,9 @@ export const AnalyticsView = () => {
             {chartType === 'bars' ? (
               <BarChart data={monthlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }} barGap={8}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#2A2A2A' : '#E8E2DA'} vertical={false} />
-                <XAxis dataKey="month" tick={{ fill: '#9B9289', fontSize: 11, fontWeight: 700 }} tickLine={false} axisLine={false} />
+                <XAxis dataKey="month" tick={{ fill: theme === 'dark' ? '#A39B92' : '#9B9289', fontSize: 11, fontWeight: 700 }} tickLine={false} axisLine={false} />
                 <YAxis
-                  tick={{ fill: '#9B9289', fontSize: 11, fontWeight: 700 }}
+                  tick={{ fill: theme === 'dark' ? '#A39B92' : '#9B9289', fontSize: 11, fontWeight: 700 }}
                   tickLine={false}
                   axisLine={false}
                   tickFormatter={(val) => (val >= 1000 ? `${(val / 1000).toFixed(0)}k` : val)}
@@ -367,9 +368,9 @@ export const AnalyticsView = () => {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#2A2A2A' : '#E8E2DA'} vertical={false} />
-                <XAxis dataKey="month" tick={{ fill: '#9B9289', fontSize: 11, fontWeight: 700 }} tickLine={false} axisLine={false} />
+                <XAxis dataKey="month" tick={{ fill: theme === 'dark' ? '#A39B92' : '#9B9289', fontSize: 11, fontWeight: 700 }} tickLine={false} axisLine={false} />
                 <YAxis
-                  tick={{ fill: '#9B9289', fontSize: 11, fontWeight: 700 }}
+                  tick={{ fill: theme === 'dark' ? '#A39B92' : '#9B9289', fontSize: 11, fontWeight: 700 }}
                   tickLine={false}
                   axisLine={false}
                   tickFormatter={(val) => (val >= 1000 ? `${(val / 1000).toFixed(0)}k` : val)}
@@ -400,29 +401,34 @@ export const AnalyticsView = () => {
       {/* Breakdown Grid: Top Cost Centers & Payment Channels */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Cost Centers */}
-        <div className="lustre-card p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
+        <div className="lustre-card p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E8E2DA] dark:border-white/10">
+            <h3 className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
               Top Cost Centers & Vendors
             </h3>
-            <span className="label-xs text-[#9B9289]">Overhead Share</span>
+            <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-[#E8E2DA]/60 dark:bg-white/10 text-[#6B645C] dark:text-[#D5CDC5] tracking-wider">
+              Overhead Share
+            </span>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {topVendors.map((vendor, idx) => (
               <div
                 key={vendor.title}
-                className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/4 border border-[#E8E2DA]/60 dark:border-white/6 hover:scale-[1.01] transition-transform"
+                className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F5F0EA] dark:bg-[#202020] border border-[#E8E2DA] dark:border-white/15 hover:scale-[1.01] hover:border-[#0F0E0D]/30 dark:hover:border-white/30 transition-all shadow-sm group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-xl bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] font-extrabold text-xs flex items-center justify-center shadow-sm">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-7 h-7 rounded-xl bg-[#0F0E0D] dark:bg-white/15 text-[#FBF9F6] dark:text-white font-extrabold text-xs flex items-center justify-center shadow-sm flex-shrink-0 border border-transparent dark:border-white/10">
                     {idx + 1}
                   </span>
-                  <span className="text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6]">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-[#2A2A2A] border border-[#E8E2DA] dark:border-white/10 flex items-center justify-center flex-shrink-0 shadow-xs">
+                    <VendorIcon name={vendor.title} className="w-4.5 h-4.5" />
+                  </div>
+                  <span className="text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] truncate">
                     {vendor.title}
                   </span>
                 </div>
-                <span className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
+                <span className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] ml-3 whitespace-nowrap font-mono">
                   {formatCurrency(vendor.total, currency)}
                 </span>
               </div>
@@ -431,31 +437,58 @@ export const AnalyticsView = () => {
         </div>
 
         {/* Payment Channels Allocation */}
-        <div className="lustre-card p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
+        <div className="lustre-card p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E8E2DA] dark:border-white/10">
+            <h3 className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
               Payment Channel Allocation
             </h3>
-            <span className="label-xs text-[#9B9289]">Settlement Split</span>
+            <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-[#E8E2DA]/60 dark:bg-white/10 text-[#6B645C] dark:text-[#D5CDC5] tracking-wider">
+              Settlement Split
+            </span>
           </div>
 
-          <div className="space-y-3.5">
-            {paymentMethodStats.map((item) => (
-              <div key={item.name} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-[#3A3630] dark:text-[#FBF9F6]">{item.name}</span>
-                  <span className="text-[#9B9289]">
-                    {formatCurrency(item.amount, currency)} ({item.percentage}%)
-                  </span>
+          <div className="space-y-4">
+            {paymentMethodStats.map((item) => {
+              // Custom vibrant accent for each payment channel
+              const isCard = item.name.toLowerCase().includes('card');
+              const isWire = item.name.toLowerCase().includes('wire') || item.name.toLowerCase().includes('bank');
+              const isDebit = item.name.toLowerCase().includes('debit') || item.name.toLowerCase().includes('direct');
+
+              const barColor = isCard
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-400'
+                : isWire
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-400'
+                : isDebit
+                ? 'bg-gradient-to-r from-amber-500 to-orange-500 dark:from-amber-400 dark:to-orange-400'
+                : 'bg-gradient-to-r from-[#0F0E0D] to-[#3A3630] dark:from-[#FBF9F6] dark:to-[#D5CDC5]';
+
+              return (
+                <div key={item.name} className="space-y-2 p-3 rounded-2xl bg-[#F5F0EA]/70 dark:bg-[#202020] border border-[#E8E2DA]/80 dark:border-white/10">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#2A2A2A] border border-[#E8E2DA] dark:border-white/10 flex items-center justify-center shadow-xs">
+                        <VendorIcon name={item.name} className="w-3.5 h-3.5 text-[#0F0E0D] dark:text-[#FBF9F6]" />
+                      </div>
+                      <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{item.name}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold font-mono">
+                        {formatCurrency(item.amount, currency)}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-[#E8E2DA] dark:bg-white/15 text-[11px] font-extrabold text-[#0F0E0D] dark:text-white">
+                        {item.percentage}%
+                      </span>
+                    </div>
+                  </div>
+                  <div className="w-full bg-[#E5DFD7] dark:bg-[#2A2A2A] h-2.5 rounded-full overflow-hidden border border-[#D5CDC5] dark:border-white/10">
+                    <div
+                      className={`${barColor} h-full rounded-full transition-all duration-500 shadow-sm`}
+                      style={{ width: `${item.percentage}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full bg-[#F5F0EA] dark:bg-white/8 h-2.5 rounded-full overflow-hidden">
-                  <div
-                    className="bg-[#0F0E0D] dark:bg-[#FBF9F6] h-full rounded-full transition-all duration-500"
-                    style={{ width: `${item.percentage}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

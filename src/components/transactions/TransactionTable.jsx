@@ -62,7 +62,7 @@ export const TransactionTable = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           {/* Table Header */}
-          <thead className="bg-[#F5F0EA] dark:bg-white/5 border-b border-[#E8E2DA] dark:border-white/10 text-[#6B645C] dark:text-[#A39B92] uppercase font-extrabold text-[10px] tracking-wider">
+          <thead className="bg-[#F5F0EA] dark:bg-[#202020] border-b border-[#E8E2DA] dark:border-white/10 text-[#6B645C] dark:text-[#A39B92] uppercase font-extrabold text-[10px] tracking-wider">
             <tr>
               <th
                 onClick={() => handleSort('title')}
@@ -106,7 +106,7 @@ export const TransactionTable = ({
           </thead>
 
           {/* Table Body */}
-          <tbody className="divide-y divide-[#E8E2DA]/60 dark:divide-white/6 font-medium">
+          <tbody className="divide-y divide-[#E8E2DA]/60 dark:divide-white/10 font-medium">
             {paginatedData.length === 0 ? (
               <tr>
                 <td colSpan="6" className="py-12 text-center text-[#6B645C] dark:text-[#A39B92]">
@@ -123,7 +123,7 @@ export const TransactionTable = ({
                 return (
                   <tr
                     key={t.id}
-                    className="hover:bg-[#F5F0EA]/70 dark:hover:bg-white/6 transition-colors group"
+                    className="hover:bg-[#F5F0EA]/70 dark:hover:bg-[#222222] transition-colors group"
                   >
                     {/* Title & icon */}
                     <td className="py-3.5 px-4">
@@ -150,7 +150,7 @@ export const TransactionTable = ({
 
                     {/* Category */}
                     <td className="py-3.5 px-4">
-                      <span className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#F5F0EA] dark:bg-white/10 text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA]/60 dark:border-white/10">
+                      <span className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#F5F0EA] dark:bg-[#252525] text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA]/60 dark:border-white/10">
                         {t.category}
                       </span>
                     </td>
@@ -162,9 +162,12 @@ export const TransactionTable = ({
 
                     {/* Payment Method */}
                     <td className="py-3.5 px-4 text-[#0F0E0D] dark:text-[#FBF9F6] whitespace-nowrap">
-                      <span className="text-xs font-bold">
-                        {t.paymentMethod || 'Credit Card'}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <VendorIcon name={t.paymentMethod || 'Credit Card'} className="w-3.5 h-3.5" />
+                        <span className="text-xs font-bold">
+                          {t.paymentMethod || 'Credit Card'}
+                        </span>
+                      </div>
                     </td>
 
                     {/* Amount */}
@@ -185,7 +188,7 @@ export const TransactionTable = ({
                       <div className="flex items-center justify-center gap-1.5 opacity-90 group-hover:opacity-100">
                         <button
                           onClick={() => onEditTransaction(t)}
-                          className="p-1.5 rounded-xl text-[#6B645C] dark:text-[#A39B92] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] hover:bg-[#F5F0EA] dark:hover:bg-white/10 transition-colors"
+                          className="p-1.5 rounded-xl text-[#6B645C] dark:text-[#A39B92] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] hover:bg-[#F5F0EA] dark:hover:bg-[#282828] transition-colors"
                           title="Edit transaction"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -209,7 +212,7 @@ export const TransactionTable = ({
 
       {/* Pagination Footer */}
       {showPagination && totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 bg-[#F5F0EA] dark:bg-white/5 border-t border-[#E8E2DA] dark:border-white/10 text-xs font-bold text-[#6B645C] dark:text-[#A39B92]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#F5F0EA] dark:bg-[#202020] border-t border-[#E8E2DA] dark:border-white/10 text-xs font-bold text-[#6B645C] dark:text-[#A39B92]">
           <span>
             Page <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{currentPage}</span> of{' '}
             <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{totalPages}</span> ({sortedTransactions.length} entries)
@@ -218,14 +221,14 @@ export const TransactionTable = ({
             <button
               onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-xl border border-[#E8E2DA] dark:border-white/10 disabled:opacity-40 hover:bg-white dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-xl border border-[#E8E2DA] dark:border-white/10 disabled:opacity-40 hover:bg-white dark:hover:bg-[#282828] transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-xl border border-[#E8E2DA] dark:border-white/10 disabled:opacity-40 hover:bg-white dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-xl border border-[#E8E2DA] dark:border-white/10 disabled:opacity-40 hover:bg-white dark:hover:bg-[#282828] transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

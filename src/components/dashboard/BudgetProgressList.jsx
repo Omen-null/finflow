@@ -24,7 +24,7 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
         </div>
         <button
           onClick={onOpenBudgetModal}
-          className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] bg-[#F5F0EA] dark:bg-white/10 px-2.5 py-1 rounded-xl hover:bg-[#EDE8E1] dark:hover:bg-white/15 transition-colors border border-[#E8E2DA] dark:border-white/10"
+          className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] bg-[#F5F0EA] dark:bg-[#222222] px-2.5 py-1 rounded-xl hover:bg-[#EDE8E1] dark:hover:bg-[#282828] transition-colors border border-[#E8E2DA] dark:border-white/10"
         >
           Manage
         </button>
@@ -56,7 +56,7 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
               </div>
 
               {/* Progress Track */}
-              <div className="w-full bg-[#F5F0EA] dark:bg-white/10 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#F5F0EA] dark:bg-[#252525] h-2 rounded-full overflow-hidden border border-transparent dark:border-white/5">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isOverBudget
