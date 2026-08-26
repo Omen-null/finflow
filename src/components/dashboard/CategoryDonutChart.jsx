@@ -13,9 +13,9 @@ export const CategoryDonutChart = () => {
       const data = payload[0];
       const percent = totalExpense > 0 ? Math.round((data.value / totalExpense) * 100) : 0;
       return (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 rounded-xl shadow-xl text-xs space-y-1">
-          <p className="font-semibold text-slate-800 dark:text-slate-200">{data.name}</p>
-          <p className="text-indigo-600 dark:text-indigo-400 font-bold">
+        <div className="bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/8 p-2.5 rounded-2xl shadow-card text-xs space-y-1">
+          <p className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{data.name}</p>
+          <p className="text-[#3A3630] dark:text-[#9B9289] font-bold">
             {formatCurrency(data.value, currency)} ({percent}%)
           </p>
         </div>
@@ -25,19 +25,17 @@ export const CategoryDonutChart = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#1e293b] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+    <div className="lustre-card p-5 flex flex-col justify-between">
       <div>
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <p className="label-xs mb-0.5">Spending Breakdown</p>
+        <h2 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
           Expense by Category
         </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-          Real-time breakdown of current expenditure
-        </p>
       </div>
 
       <div className="h-52 relative">
         {categoryBreakdown.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-slate-400">
+          <div className="h-full flex items-center justify-center text-xs text-[#9B9289]">
             No expense records logged yet.
           </div>
         ) : (
@@ -61,8 +59,8 @@ export const CategoryDonutChart = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] uppercase font-bold text-slate-400">Total Spent</span>
-              <span className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <span className="text-[10px] uppercase font-extrabold text-[#9B9289]">Total Spent</span>
+              <span className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
                 {formatCurrency(totalExpense, currency)}
               </span>
             </div>
@@ -71,11 +69,11 @@ export const CategoryDonutChart = () => {
       </div>
 
       {/* Category Legend List */}
-      <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+      <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#E8E2DA] dark:border-white/8 text-xs">
         {categoryBreakdown.slice(0, 4).map((item) => (
           <div key={item.name} className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
-            <span className="text-slate-600 dark:text-slate-400 truncate">{item.name}</span>
+            <span className="text-[#3A3630] dark:text-[#9B9289] truncate">{item.name}</span>
           </div>
         ))}
       </div>

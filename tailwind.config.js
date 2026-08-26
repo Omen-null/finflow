@@ -8,34 +8,51 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-          950: '#1e1b4b',
+        // Lustre-inspired warm neutral palette
+        lustre: {
+          bg:     '#F5F0EA',   // warm cream page background
+          card:   '#FFFFFF',   // pure white card surface
+          border: '#E8E2DA',   // soft warm border
+          muted:  '#9B9289',   // muted text
+          dark:   '#0F0E0D',   // near-black primary accent
+          cream:  '#FBF9F6',   // warm off-white (input bg, dark active text)
+          ink:    '#3A3630',   // dark body text
         },
-        surface: {
-          light: '#f8fafc',
-          card: '#ffffff',
-          dark: '#0f172a',
-          darkCard: '#1e293b',
-          darkHover: '#334155'
+        // Dark mode surfaces
+        dark: {
+          bg:     '#111111',
+          card:   '#1A1A1A',
+          border: 'rgba(255,255,255,0.08)',
+          muted:  '#606060',
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        '4xl': '2rem',
+        '5xl': '2.5rem',
       },
       boxShadow: {
-        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        'glow': '0 0 25px -5px rgba(99, 102, 241, 0.3)',
-      }
+        'card':  '0 1px 3px rgba(15,14,13,0.06), 0 4px 16px rgba(15,14,13,0.04)',
+        'card-hover': '0 4px 24px rgba(15,14,13,0.10)',
+        'sidebar-link': '0 4px 12px rgba(15,14,13,0.12)',
+        'inner-sm': 'inset 0 1px 3px rgba(15,14,13,0.07)',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out',
+        'slide-up': 'slideUp 0.25s ease-out',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
     },
   },
   plugins: [],

@@ -14,19 +14,19 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#1e293b] rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <Target className="w-4 h-4 text-indigo-500" />
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+    <div className="lustre-card p-5">
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <p className="label-xs mb-0.5">Spending Targets</p>
+          <h2 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
             Budget Allocations
           </h2>
         </div>
         <button
           onClick={onOpenBudgetModal}
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] transition-colors"
         >
-          Manage Goals
+          Manage
         </button>
       </div>
 
@@ -40,15 +40,15 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
             <div key={budget.id} className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-medium">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-slate-800 dark:text-slate-200 font-semibold">{budget.category}</span>
+                  <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{budget.category}</span>
                   {isOverBudget && (
-                    <span className="inline-flex items-center gap-0.5 text-[10px] text-rose-500 font-bold">
-                      <AlertTriangle className="w-3 h-3" /> Over limit
+                    <span className="inline-flex items-center gap-0.5 text-[10px] text-rose-500 font-extrabold">
+                      <AlertTriangle className="w-3 h-3" /> Over
                     </span>
                   )}
                 </div>
-                <span className="text-slate-500 dark:text-slate-400">
-                  <span className={isOverBudget ? 'text-rose-500 font-bold' : 'text-slate-700 dark:text-slate-300'}>
+                <span className="text-[#9B9289]">
+                  <span className={isOverBudget ? 'text-rose-500 font-extrabold' : 'text-[#3A3630] dark:text-[#FBF9F6] font-extrabold'}>
                     {formatCurrency(spent, currency)}
                   </span>{' '}
                   / {formatCurrency(budget.allocated, currency)}
@@ -56,14 +56,14 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
               </div>
 
               {/* Progress Track */}
-              <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#F5F0EA] dark:bg-white/8 h-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isOverBudget
                       ? 'bg-rose-500'
                       : percent > 80
                       ? 'bg-amber-500'
-                      : 'bg-indigo-500'
+                      : 'bg-[#0F0E0D] dark:bg-[#FBF9F6]'
                   }`}
                   style={{ width: `${percent}%` }}
                 />

@@ -1,21 +1,40 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Menu,
   Sun,
   Moon,
   Plus,
   Download,
-  LogIn,
-  User,
   LogOut,
-  Database,
+  Search,
+  SlidersHorizontal,
+  TrendingUp,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
 import { exportToCSV } from '../../utils/formatters';
 
-export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings, openAuthModal }) => {
+// FinFlow wordmark for mobile topbar
+const MobileLogo = () => (
+  <div className="flex items-center gap-2.5">
+    <div className="w-8 h-8 rounded-xl bg-[#0F0E0D] dark:bg-[#FBF9F6] flex items-center justify-center flex-shrink-0">
+      <TrendingUp className="w-4 h-4 text-[#FBF9F6] dark:text-[#0F0E0D]" strokeWidth={2.5} />
+    </div>
+    <span className="text-[15px] font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] tracking-tight">
+      FinFlow
+    </span>
+  </div>
+);
+
+const TAB_LABELS = {
+  dashboard:    'Dashboard Overview',
+  transactions: 'Transactions',
+  analytics:    'Analytics',
+  budgets:      'Budgets',
+};
+
+export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab }) => {
   const { theme, toggleTheme } = useTheme();
   const { transactions, currency, setCurrency } = useFinance();
   const { user, isAuthenticated, logout } = useAuth();
@@ -24,94 +43,96 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings, openAuthMo
     exportToCSV(transactions, `finflow_export_${new Date().toISOString().slice(0, 10)}.csv`);
   };
 
+  const pageLabel = TAB_LABELS[activeTab] || 'Overview';
+
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/80 dark:bg-[#0f172a]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 sm:px-6 lg:px-8 transition-colors">
-      {/* Left section: mobile hamburger & breadcrumbs */}
+    <header className="sticky top-0 z-30 h-16 bg-[#F5F0EA]/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-[#E8E2DA] dark:border-white/8 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+      {/* Left: hamburger (mobile) + page title (desktop) */}
       <div className="flex items-center gap-3">
         <button
           onClick={() => setIsMobileOpen(true)}
-          className="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="lg:hidden p-2 rounded-xl text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-white/8 transition-colors"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="hidden sm:flex items-center gap-2 text-sm text-slate-500">
-          <span className="font-medium text-slate-700 dark:text-slate-300">Financial Hub</span>
-          <span>/</span>
-          <span className="text-indigo-600 dark:text-indigo-400 font-medium">
-            {isAuthenticated ? `${user?.name}'s MySQL Ledger` : 'Demo Workspace'}
-          </span>
+        {/* Mobile logo (hidden on desktop) */}
+        <div className="lg:hidden">
+          <MobileLogo />
+        </div>
+
+        {/* Desktop page breadcrumb */}
+        <div className="hidden lg:block">
+          <h1 className="text-[15px] font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] tracking-tight">
+            {pageLabel}
+          </h1>
         </div>
       </div>
 
-      {/* Right Action Items */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* Currency Switcher */}
+      {/* Right actions */}
+      <div className="flex items-center gap-2">
+        {/* Currency selector */}
         <select
           value={currency}
           onChange={(e) => setCurrency(e.target.value)}
-          className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+          className="hidden sm:block bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 text-xs font-bold text-[#3A3630] dark:text-[#FBF9F6] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/20 dark:focus:ring-white/10 cursor-pointer shadow-card"
         >
           <option value="USD">USD ($)</option>
           <option value="EUR">EUR (€)</option>
           <option value="GBP">GBP (£)</option>
+          <option value="LKR">LKR (Rs)</option>
         </select>
 
-        {/* Export CSV Button */}
+        {/* Export CSV */}
         <button
           onClick={handleExport}
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/60 shadow-sm transition-colors"
-          title="Export records to CSV"
+          className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#3A3630] dark:text-[#9B9289] bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl hover:bg-[#F5F0EA] dark:hover:bg-white/8 shadow-card transition-all"
+          title="Export to CSV"
         >
-          <Download className="w-3.5 h-3.5 text-slate-500" />
-          <span>Export CSV</span>
+          <Download className="w-3.5 h-3.5" />
+          <span>Export</span>
         </button>
 
-        {/* Dark/Light Toggle */}
+        {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-200 dark:border-slate-700"
+          className="p-2 rounded-xl text-[#9B9289] hover:bg-white dark:hover:bg-white/8 border border-transparent hover:border-[#E8E2DA] dark:hover:border-white/10 transition-all shadow-sm"
           title="Toggle Theme"
           aria-label="Toggle Theme"
         >
           {theme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400" />
           ) : (
-            <Moon className="w-4 h-4 text-slate-600" />
+            <Moon className="w-4 h-4 text-[#9B9289]" />
           )}
         </button>
 
-        {/* Auth Button or User Menu */}
-        {isAuthenticated ? (
-          <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 p-1 pl-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 max-w-[100px] truncate hidden sm:inline">
-              {user.name.split(' ')[0]}
+        {/* User avatar or logout */}
+        {isAuthenticated && (
+          <div className="flex items-center gap-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl pl-2.5 pr-1.5 py-1 shadow-card">
+            <div className="w-6 h-6 rounded-lg bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] text-[10px] font-extrabold flex items-center justify-center flex-shrink-0">
+              {user?.name?.slice(0, 2).toUpperCase()}
+            </div>
+            <span className="text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] max-w-[80px] truncate hidden sm:block">
+              {user?.name?.split(' ')[0]}
             </span>
             <button
               onClick={logout}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-700 transition-colors"
+              className="p-1.5 rounded-lg text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>
           </div>
-        ) : (
-          <button
-            onClick={openAuthModal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 transition-colors"
-          >
-            <LogIn className="w-3.5 h-3.5" />
-            <span>Sign In / MySQL</span>
-          </button>
         )}
 
-        {/* Quick Add Transaction Button */}
+        {/* Add Transaction CTA */}
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all duration-150"
+          className="btn-primary text-xs px-3.5 py-2 shadow-sidebar-link"
         >
-          <Plus className="w-4 h-4 stroke-[2.5]" />
+          <Plus className="w-4 h-4" strokeWidth={2.5} />
           <span className="hidden sm:inline">Add Transaction</span>
           <span className="sm:hidden">Add</span>
         </button>

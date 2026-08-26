@@ -1,36 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply font-sans;
+    background-color: #F5F0EA;
+    color: #0F0E0D;
+  }
+
+  .dark body {
+    background-color: #111111;
+    color: #F5F0EA;
   }
 }
 
-/* Custom smooth scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  background: #D8D0C8;
+  border-radius: 99px;
+}
+.dark ::-webkit-scrollbar-thumb { background: #333; }
+
+/* Label uppercase micro-type — used directly as className="label-xs" */
+.label-xs {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9B9289;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400 dark:bg-slate-600;
+/* ===================================================================
+   LUSTRE CARD SYSTEM — using raw CSS (shadow-card can't use @apply
+   in Tailwind v3 without a plugin)
+   =================================================================== */
+
+/* Standard white card */
+.lustre-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid #E8E2DA;
+  box-shadow: 0 1px 3px rgba(15,14,13,0.06), 0 4px 16px rgba(15,14,13,0.04);
+  transition: box-shadow 0.2s ease;
+}
+.dark .lustre-card {
+  background: #1A1A1A;
+  border-color: rgba(255,255,255,0.08);
+}
+.lustre-card:hover {
+  box-shadow: 0 4px 24px rgba(15,14,13,0.10);
+}
+.dark .lustre-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
 }
 
-/* Glassmorphism utility */
-.glass-panel {
-  @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80;
+/* Featured dark hero card */
+.lustre-card-featured {
+  background: #0F0E0D;
+  border-radius: 1.5rem;
+  color: #FBF9F6;
+  box-shadow: 0 1px 3px rgba(15,14,13,0.06), 0 4px 16px rgba(15,14,13,0.04);
+  transition: box-shadow 0.2s ease;
+  overflow: hidden;
 }
 
-.card-hover {
-  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+/* Input fields */
+.lustre-input {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background: #FBF9F6;
+  border: 1px solid #E8E2DA;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0F0E0D;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.lustre-input::placeholder { color: #9B9289; }
+.lustre-input:focus {
+  border-color: rgba(15,14,13,0.3);
+  box-shadow: 0 0 0 3px rgba(15,14,13,0.08);
+}
+.dark .lustre-input {
+  background: #1A1A1A;
+  border-color: rgba(255,255,255,0.1);
+  color: #FBF9F6;
+}
+.dark .lustre-input::placeholder { color: #606060; }
+.dark .lustre-input:focus {
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+}
+
+/* Primary dark button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #0F0E0D;
+  color: #FBF9F6;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15,14,13,0.08);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:hover { background: #2a2824; }
+.btn-primary:active { transform: scale(0.97); }
+.dark .btn-primary {
+  background: #FBF9F6;
+  color: #0F0E0D;
+}
+.dark .btn-primary:hover { background: #ede8e1; }
+
+/* Ghost outline button */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #3A3630;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid #E8E2DA;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn-ghost:hover { background: #F5F0EA; }
+.dark .btn-ghost {
+  background: #1A1A1A;
+  color: #FBF9F6;
+  border-color: rgba(255,255,255,0.1);
+}
+.dark .btn-ghost:hover { background: #222; }
+
+/* Positive/negative change badges */
+.badge-positive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.badge-negative {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+/* Page enter animation */
+.page-enter {
+  animation: fadeInUp 0.28s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast slide-up */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.22s ease-out both;
 }
