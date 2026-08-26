@@ -39,6 +39,7 @@ export const Sidebar = ({
   isMobileOpen,
   setIsMobileOpen,
   openSettings,
+  openProfile,
 }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const { dbInfo } = useFinance();
@@ -46,27 +47,28 @@ export const Sidebar = ({
   const navItems = [
     { id: 'dashboard',    label: 'Overview',      icon: LayoutDashboard },
     { id: 'transactions', label: 'Transactions',  icon: ReceiptText },
-    { id: 'analytics',   label: 'Analytics',     icon: PieChart },
-    { id: 'budgets',     label: 'Budgets',        icon: Target },
+    { id: 'analytics',    label: 'Analytics',     icon: PieChart },
+    { id: 'budgets',      label: 'Budgets',        icon: Target },
   ];
 
-  const NavContent = () => (
-    <div className="flex flex-col h-full">
-      {/* Brand */}
-      <div className="h-16 flex items-center justify-between px-5 border-b border-[#E8E2DA] dark:border-white/8">
+  const sidebarContent = (
+    <div className="flex flex-col h-full bg-[#FBF9F6] dark:bg-[#141414] border-r border-[#E8E2DA] dark:border-white/8 select-none">
+      {/* Brand logo */}
+      <div className="p-6 pb-5 flex items-center justify-between">
         <FinFlowLogo />
+        {/* Mobile close button */}
         <button
           onClick={() => setIsMobileOpen(false)}
           className="lg:hidden p-1.5 rounded-xl text-[#9B9289] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+          aria-label="Close sidebar"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Navigation */}
-      <div className="flex-1 overflow-y-auto py-5 px-3 space-y-0.5">
-        <p className="label-xs px-3 mb-3">Main Menu</p>
-
+      {/* Nav Links */}
+      <div className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+        <p className="label-xs px-3 mb-2">Main Menu</p>
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -77,7 +79,7 @@ export const Sidebar = ({
                 setActiveTab(item.id);
                 setIsMobileOpen(false);
               }}
-              className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl font-bold text-sm transition-all duration-150 ${
+              className={`w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl font-extrabold text-sm transition-all duration-150 ${
                 isActive
                   ? 'bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] shadow-sidebar-link'
                   : 'text-[#3A3630] dark:text-[#9B9289] hover:bg-[#EDE8E1] dark:hover:bg-white/6 hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6]'
@@ -120,22 +122,35 @@ export const Sidebar = ({
         </div>
       </div>
 
-      {/* User card */}
+      {/* User card (clickable to edit profile) */}
       <div className="p-3 border-t border-[#E8E2DA] dark:border-white/8">
         {isAuthenticated ? (
           <div className="flex items-center gap-3">
             {/* Avatar */}
-            <div className="w-9 h-9 rounded-2xl bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
-              {user.name.slice(0, 2).toUpperCase()}
-            </div>
-            <div className="flex-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => { openProfile?.(); setIsMobileOpen(false); }}
+              className="w-9 h-9 rounded-2xl bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] font-extrabold text-xs flex items-center justify-center flex-shrink-0 overflow-hidden hover:scale-105 transition-transform"
+              title="Edit Profile"
+            >
+              {user.avatar ? (
+                <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+              ) : (
+                <span>{user.name.slice(0, 2).toUpperCase()}</span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => { openProfile?.(); setIsMobileOpen(false); }}
+              className="flex-1 min-w-0 text-left hover:opacity-80 transition-opacity"
+            >
               <p className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] truncate leading-tight">
                 {user.name}
               </p>
               <p className="text-[11px] text-[#9B9289] truncate leading-tight">
                 {user.email}
               </p>
-            </div>
+            </button>
             <button
               onClick={logout}
               className="p-1.5 rounded-xl text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
@@ -163,7 +178,7 @@ export const Sidebar = ({
 
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex fixed top-0 bottom-0 left-0 z-50 w-64 bg-white dark:bg-[#111111] border-r border-[#E8E2DA] dark:border-white/8 flex-col">
-        <NavContent />
+        {sidebarContent}
       </aside>
 
       {/* Mobile drawer */}
@@ -172,7 +187,7 @@ export const Sidebar = ({
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <NavContent />
+        {sidebarContent}
       </aside>
     </>
   );

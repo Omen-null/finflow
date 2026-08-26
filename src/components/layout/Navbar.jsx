@@ -35,7 +35,7 @@ const TAB_LABELS = {
   budgets:      'Budgets',
 };
 
-export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab }) => {
+export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab, openProfile }) => {
   const { theme, toggleTheme } = useTheme();
   const { transactions } = useFinance();
   const { user, isAuthenticated, logout } = useAuth();
@@ -102,18 +102,29 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, activeTab }) => {
           )}
         </button>
 
-        {/* User avatar or logout */}
+        {/* User avatar or profile opener */}
         {isAuthenticated && (
-          <div className="flex items-center gap-2 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl pl-2.5 pr-1.5 py-1 shadow-card">
-            <div className="w-6 h-6 rounded-lg bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] text-[10px] font-extrabold flex items-center justify-center flex-shrink-0">
-              {user?.name?.slice(0, 2).toUpperCase()}
-            </div>
-            <span className="text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] max-w-[80px] truncate hidden sm:block">
-              {user?.name?.split(' ')[0]}
-            </span>
+          <div className="flex items-center gap-1.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl pl-1.5 pr-1.5 py-1 shadow-card">
+            <button
+              type="button"
+              onClick={openProfile}
+              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              title="Edit Profile"
+            >
+              <div className="w-6 h-6 rounded-lg bg-[#0F0E0D] dark:bg-[#FBF9F6] text-[#FBF9F6] dark:text-[#0F0E0D] text-[10px] font-extrabold flex items-center justify-center flex-shrink-0 overflow-hidden">
+                {user?.avatar ? (
+                  <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                ) : (
+                  <span>{user?.name?.slice(0, 2).toUpperCase()}</span>
+                )}
+              </div>
+              <span className="text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] max-w-[80px] truncate hidden sm:block">
+                {user?.name?.split(' ')[0]}
+              </span>
+            </button>
             <button
               onClick={logout}
-              className="p-1.5 rounded-lg text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+              className="p-1 rounded-lg text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors ml-0.5"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />

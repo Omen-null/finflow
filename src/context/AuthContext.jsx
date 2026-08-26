@@ -26,6 +26,13 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
+  const updateProfile = async ({ name, avatar, currentPassword, newPassword }) => {
+    if (!user?.id) throw new Error('Not authenticated');
+    const updatedUser = await clientDb.updateProfile(user.id, { name, avatar, currentPassword, newPassword });
+    setUser(updatedUser);
+    return updatedUser;
+  };
+
   const logout = () => {
     clientDb.logout();
     setUser(null);
@@ -39,6 +46,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated: !!user,
         login,
         register,
+        updateProfile,
         logout,
       }}
     >

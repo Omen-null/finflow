@@ -13,6 +13,7 @@ import { BudgetModal } from './components/budgets/BudgetModal';
 import { BudgetsView } from './components/budgets/BudgetsView';
 import { AnalyticsView } from './components/analytics/AnalyticsView';
 import { SettingsModal } from './components/settings/SettingsModal';
+import { ProfileModal } from './components/profile/ProfileModal';
 import { AuthPage } from './components/auth/AuthPage';
 import { Toast } from './components/common/Toast';
 import { useFinance } from './context/FinanceContext';
@@ -42,6 +43,7 @@ function App() {
   const [editingTx, setEditingTx] = useState(null);
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   // Filters State for Transactions Tab
   const [searchQuery, setSearchQuery] = useState('');
@@ -128,23 +130,24 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#F5F0EA] dark:bg-[#111111] text-[#0F0E0D] dark:text-[#FBF9F6] flex flex-col lg:flex-row font-sans">
-      {/* Sidebar */}
+      {/* Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         isMobileOpen={isMobileOpen}
         setIsMobileOpen={setIsMobileOpen}
         openSettings={() => setIsSettingsOpen(true)}
+        openProfile={() => setIsProfileOpen(true)}
       />
 
-      {/* Main Layout Area */}
+      {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Navbar */}
         <Navbar
           setIsMobileOpen={setIsMobileOpen}
           openAddModal={handleOpenAddTx}
-          openSettings={() => setIsSettingsOpen(true)}
           activeTab={activeTab}
+          openProfile={() => setIsProfileOpen(true)}
         />
 
         {/* Dynamic Page Content */}
@@ -331,6 +334,11 @@ function App() {
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
+      />
+
+      <ProfileModal
+        isOpen={isProfileOpen}
+        onClose={() => setIsProfileOpen(false)}
       />
 
       {/* Global Toast Alerts */}

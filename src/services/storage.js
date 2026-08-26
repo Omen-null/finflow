@@ -78,11 +78,55 @@ export const clientDb = {
       id: user.id,
       name: user.name,
       email: user.email,
+      avatar: user.avatar || '',
       createdAt: user.createdAt,
     };
 
     localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionUser));
     return { user: sessionUser, token: `jwt_${user.id}` };
+  },
+
+  updateProfile: async (userId, { name, avatar, currentPassword, newPassword }) => {
+    const users = getUsers();
+    const userIndex = users.findIndex((u) => u.id === userId);
+    if (userIndex === -1) {
+      throw new Error('User account not found.');
+    }
+
+    const user = users[userIndex];
+
+    // If changing password, verify current password
+    if (newPassword) {
+      if (currentPassword && user.passwordHash && user.passwordHash !== btoa(currentPassword)) {
+        throw new Error('Current password does not match.');
+      }
+      if (newPassword.length < 6) {
+        throw new Error('New password must be at least 6 characters.');
+      }
+      user.passwordHash = btoa(newPassword);
+    }
+
+    if (name && name.trim()) {
+      user.name = name.trim();
+    }
+
+    if (avatar !== undefined) {
+      user.avatar = avatar;
+    }
+
+    users[userIndex] = user;
+    saveUsers(users);
+
+    const sessionUser = {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar || '',
+      createdAt: user.createdAt,
+    };
+
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionUser));
+    return sessionUser;
   },
 
   getSession: () => {
