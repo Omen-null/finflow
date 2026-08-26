@@ -1,12 +1,17 @@
-# FinFlow — Modern SaaS Financial Intelligence & Management Suite
+# FinFlow — Full-Stack MySQL Financial Intelligence & Management Suite
 
-FinFlow is a high-performance financial analytics and expense management platform built for modern tech teams, freelancers, and businesses. It delivers real-time visibility into revenue streams, operating burn rates, budget allocations, and cash flow trends.
+FinFlow is a high-performance, full-stack financial analytics and expense management platform built for modern tech teams, freelancers, and businesses. Powered by **React 19 + Express.js + MySQL Database + JWT Authentication**, it delivers real-time visibility into revenue streams, operating burn rates, budget allocations, and cash flow trends.
 
 ![FinFlow Dashboard](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80)
 
 ---
 
 ## 🌟 Core Features
+
+### 🔐 Full-Stack MySQL & User Authentication
+- **Real MySQL Database Persistence**: All user accounts, transactions, and budgets are securely stored in MySQL tables (`users`, `transactions`, `budgets`).
+- **User Isolation & Security**: Each user registers with bcrypt-hashed passwords and receives a secure JWT token.
+- **Zero Fake Data for Real Accounts**: New accounts start with clean, private ledgers ready for real-world personal or business tracking.
 
 ### 📊 Real-Time Financial Analytics
 - **KPI Performance Cards**: Live tracking of Net Balance, Monthly Inflows, Recurring Burn, and Target Savings Rate.
@@ -26,65 +31,92 @@ FinFlow is a high-performance financial analytics and expense management platfor
 ### 🎨 Human-Centered UX
 - **Theme Support**: Seamless Dark Mode and Light Mode switching with persistent state.
 - **Multi-Currency Engine**: Instant toggle between USD ($), EUR (€), and GBP (£).
-- **Zero Configuration Data**: LocalStorage synchronization with built-in demo reset.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Frontend**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Backend**: [Node.js](https://nodejs.org/) + [Express.js](https://expressjs.com/)
+- **Database**: [MySQL](https://www.mysql.com/) (Compatible with XAMPP, WAMP, Docker, or MySQL Workbench)
+- **Authentication**: JWT (JSON Web Tokens) + `bcryptjs`
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Charts & Data Viz**: [Recharts](https://recharts.org/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **State Management**: React Context API + Custom Persistent Hooks
 
 ---
 
-## 📂 Project Architecture
+## 🗄️ Database Architecture (MySQL)
 
-```text
-src/
-├── components/
-│   ├── analytics/        # Performance trends & vendor cost centers
-│   ├── budgets/          # Budget limit modals & quota progress
-│   ├── common/           # Toast notifications, badges, shared UI
-│   ├── dashboard/        # KPI StatCards, Area charts, Donut charts, Quick transfer
-│   ├── layout/           # Responsive sidebar navigation & top navbar
-│   ├── settings/         # Preferences modal (theme, currency, demo reset)
-│   └── transactions/     # Data grid table, filters toolbar, add/edit modal
-├── context/
-│   ├── FinanceContext.jsx  # Primary CRUD & analytical calculation engine
-│   └── ThemeContext.jsx    # Dark/Light theme switching & persistence
-├── data/
-│   └── mockData.js         # Realistic initial business records & categories
-├── utils/
-│   └── formatters.js       # Currency formatting, date parsing, CSV export
-├── App.jsx                 # Main layout & router container
-├── index.css               # Design tokens & custom scrollbars
-└── main.jsx                # Application root entry point
+```sql
+CREATE DATABASE IF NOT EXISTS `finflow_db`;
+USE `finflow_db`;
+
+-- Users Table
+CREATE TABLE `users` (
+  `id` VARCHAR(64) PRIMARY KEY,
+  `name` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(191) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `createdAt` DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Transactions Table
+CREATE TABLE `transactions` (
+  `id` VARCHAR(64) PRIMARY KEY,
+  `userId` VARCHAR(64) NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `category` VARCHAR(100) NOT NULL,
+  `amount` DECIMAL(12, 2) NOT NULL,
+  `type` ENUM('income', 'expense') NOT NULL,
+  `date` DATE NOT NULL,
+  `status` VARCHAR(50) DEFAULT 'completed',
+  `paymentMethod` VARCHAR(100) DEFAULT 'Credit Card',
+  `notes` TEXT,
+  `createdAt` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE CASCADE
+);
+
+-- Budgets Table
+CREATE TABLE `budgets` (
+  `id` VARCHAR(64) PRIMARY KEY,
+  `userId` VARCHAR(64) NOT NULL,
+  `category` VARCHAR(100) NOT NULL,
+  `allocated` DECIMAL(12, 2) NOT NULL,
+  `period` VARCHAR(50) DEFAULT 'Monthly',
+  `color` VARCHAR(30) DEFAULT '#6366f1',
+  `createdAt` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE CASCADE
+);
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start Guide
 
-### 1. Clone & Install Dependencies
+### 1. Start MySQL (e.g. XAMPP)
+Start the **MySQL** module in **XAMPP Control Panel** (or your local MySQL service).
+
+### 2. Configure Environment (`.env`)
+Create or edit `.env` in the root folder:
+```env
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=finflow_db
+DB_PORT=3306
+JWT_SECRET=finflow_enterprise_jwt_secret_2026
+```
+
+### 3. Install & Start Full-Stack App
 ```bash
-git clone https://github.com/your-username/finflow.git
-cd finflow
 npm install --legacy-peer-deps
-```
-
-### 2. Run Local Development Server
-```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-### 3. Production Build
-```bash
-npm run build
-```
+* Backend API runs on: `http://localhost:5000`
+* Frontend App runs on: `http://localhost:5173`
 
 ---
 
