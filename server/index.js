@@ -34,8 +34,8 @@ app.get('/api/health', (req, res) => {
 const distPath = path.join(__dirname, '../dist');
 app.use(express.static(distPath));
 
-// SPA Fallback: Send index.html for any frontend client route
-app.get('*', (req, res) => {
+// SPA Fallback: Send index.html for any client navigation route
+app.use((req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 

@@ -13,7 +13,7 @@ import { BudgetModal } from './components/budgets/BudgetModal';
 import { BudgetsView } from './components/budgets/BudgetsView';
 import { AnalyticsView } from './components/analytics/AnalyticsView';
 import { SettingsModal } from './components/settings/SettingsModal';
-import { AuthModal } from './components/auth/AuthModal';
+import { AuthPage } from './components/auth/AuthPage';
 import { Toast } from './components/common/Toast';
 import { useFinance } from './context/FinanceContext';
 import { useAuth } from './context/AuthContext';
@@ -25,14 +25,13 @@ import {
   PiggyBank,
   Plus,
   ArrowRight,
-  TrendingUp,
-  Database,
-  LogIn,
+  Receipt,
+  RotateCw,
 } from 'lucide-react';
 
 function App() {
-  const { transactions, summary, currency } = useFinance();
-  const { user, isAuthenticated } = useAuth();
+  const { transactions, summary, currency, loadingData, refreshData } = useFinance();
+  const { user, isAuthenticated, loading: authLoading } = useAuth();
 
   // Navigation State
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -43,7 +42,6 @@ function App() {
   const [editingTx, setEditingTx] = useState(null);
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   // Filters State for Transactions Tab
   const [searchQuery, setSearchQuery] = useState('');
@@ -104,6 +102,25 @@ function App() {
     });
   }, [transactions, searchQuery, selectedCategory, selectedType, selectedDateRange]);
 
+  // If checking authentication
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] flex items-center justify-center text-slate-500 text-xs font-semibold">
+        Connecting to MySQL Database...
+      </div>
+    );
+  }
+
+  // If user is not logged in, show direct AuthPage (No fake demo data)
+  if (!isAuthenticated) {
+    return (
+      <>
+        <AuthPage />
+        <Toast />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-800 dark:text-slate-100 flex flex-col lg:flex-row font-sans selection:bg-indigo-500 selection:text-white">
       {/* Sidebar */}
@@ -113,7 +130,6 @@ function App() {
         isMobileOpen={isMobileOpen}
         setIsMobileOpen={setIsMobileOpen}
         openSettings={() => setIsSettingsOpen(true)}
-        openAuthModal={() => setIsAuthModalOpen(true)}
       />
 
       {/* Main Layout Area */}
@@ -123,37 +139,10 @@ function App() {
           setIsMobileOpen={setIsMobileOpen}
           openAddModal={handleOpenAddTx}
           openSettings={() => setIsSettingsOpen(true)}
-          openAuthModal={() => setIsAuthModalOpen(true)}
         />
 
         {/* Dynamic Page Content */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
-          {/* Guest MySQL Notice Banner */}
-          {!isAuthenticated && (
-            <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-indigo-500/10 border border-indigo-500/20 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
-                  <Database className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                    You are in Guest Demo Mode
-                  </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Create a free MySQL account to store your private real-world financial records.
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsAuthModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>Connect MySQL Account</span>
-              </button>
-            </div>
-          )}
-
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6 animate-fade-in">
@@ -161,21 +150,26 @@ function App() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {isAuthenticated ? `Welcome, ${user.name}` : 'Financial Intelligence Overview'}
+                    Welcome back, {user?.name || 'User'}
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                    {isAuthenticated
-                      ? 'Live real-time MySQL Ledger & Cashflow Analytics'
-                      : 'Real-time consolidated balance, runway velocity, and operational performance.'}
+                    Live MySQL Ledger and Financial Intelligence Workspace.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
+                  <button
+                    onClick={refreshData}
+                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors"
+                    title="Refresh MySQL Records"
+                  >
+                    <RotateCw className={`w-4 h-4 ${loadingData ? 'animate-spin' : ''}`} />
+                  </button>
                   <button
                     onClick={handleOpenAddTx}
                     className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-600/20 transition-all"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>Quick Entry</span>
+                    <span>Add Transaction</span>
                   </button>
                 </div>
               </div>
@@ -185,34 +179,34 @@ function App() {
                 <StatCard
                   title="Net Available Balance"
                   value={formatCurrency(summary.totalBalance, currency)}
-                  change="+14.2%"
-                  isPositive={true}
+                  change={transactions.length > 0 ? '+100%' : '0%'}
+                  isPositive={summary.totalBalance >= 0}
                   icon={Wallet}
                   color="indigo"
-                  subtitle="vs last month"
+                  subtitle="current balance"
                 />
                 <StatCard
-                  title="Monthly Revenue / Inflow"
+                  title="Total Revenue / Inflow"
                   value={formatCurrency(summary.totalIncome, currency)}
-                  change="+8.6%"
+                  change={transactions.length > 0 ? `${summary.transactionCount} txs` : '0 txs'}
                   isPositive={true}
                   icon={ArrowDownRight}
                   color="emerald"
                   subtitle="gross collections"
                 />
                 <StatCard
-                  title="Operating Burn / Expenses"
+                  title="Total Expenses / Burn"
                   value={formatCurrency(summary.totalExpense, currency)}
-                  change="-3.4%"
+                  change={summary.totalExpense > 0 ? 'Recorded' : 'None'}
                   isPositive={false}
                   icon={ArrowUpRight}
                   color="rose"
-                  subtitle="recurring overhead"
+                  subtitle="recorded overhead"
                 />
                 <StatCard
-                  title="Target Savings Rate"
+                  title="Savings Rate"
                   value={`${summary.savingsRate}%`}
-                  change="+2.1%"
+                  change={summary.savingsRate > 0 ? 'Positive' : '0%'}
                   isPositive={true}
                   icon={PiggyBank}
                   color="amber"
@@ -244,7 +238,7 @@ function App() {
                       Recent Activity
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Latest financial ledger records
+                      Live MySQL financial ledger records
                     </p>
                   </div>
                   <button
@@ -275,7 +269,7 @@ function App() {
                     Transactions Ledger
                   </h1>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Search, filter, edit, and audit financial records.
+                    Live records from MySQL database table.
                   </p>
                 </div>
                 <button
@@ -340,11 +334,6 @@ function App() {
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
-      />
-
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
       />
 
       {/* Global Toast Alerts */}
