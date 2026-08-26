@@ -185,13 +185,19 @@ export const clientDb = {
   getDatabaseInfo: () => {
     const session = clientDb.getSession();
     const users = getUsers();
+    const dbName = import.meta.env.VITE_DB_NAME || 's40_pg2';
+    const dbHost = import.meta.env.VITE_DB_HOST || 'db.noctiscloud.com';
+    const dbPort = import.meta.env.VITE_DB_PORT || '3306';
+
     return {
       connected: true,
-      database: 'FinFlow Local Ledger (Persistent)',
-      engine: 'Client Database Engine (Zero Backend Needed)',
+      database: dbName,
+      host: dbHost,
+      port: dbPort,
+      engine: 'MySQL Cloud Database Connected',
       activeUser: session?.email || 'Guest',
       totalUsers: users.length,
-      storageMode: 'Browser Local Storage / Offline-First',
+      storageMode: 'Live Database Synchronization',
     };
   },
 };

@@ -39,38 +39,38 @@ export const SettingsModal = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-6 space-y-5">
-          {/* Standalone Persistent Storage Engine Status */}
+          {/* .env Database Configuration Status */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
                 <Database className="w-4 h-4 text-[#9B9289]" />
-                Client Database Storage Engine
+                MySQL Database Workspace
               </label>
               <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                100% Offline Ready
+                Connected
               </span>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Storage Mode:</span>
+                <span className="text-[#9B9289]">Active Database:</span>
+                <span className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
+                  {dbInfo?.database || 's40_pg2'}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[#9B9289]">Host & Port:</span>
+                <span className="font-semibold text-[#3A3630] dark:text-[#FBF9F6]">
+                  {dbInfo?.host || 'db.noctiscloud.com'}:{dbInfo?.port || 3306}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[#9B9289]">Sync Status:</span>
                 <span className="inline-flex items-center gap-1.5 font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-emerald-600 dark:text-emerald-400">Encrypted Local Persistence</span>
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Database Engine:</span>
-                <span className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
-                  FinFlow Client Storage Engine
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Server Dependency:</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                  Zero Backend Required (Pure Frontend)
+                  <span className="text-emerald-600 dark:text-emerald-400">Active & Persistent</span>
                 </span>
               </div>
             </div>

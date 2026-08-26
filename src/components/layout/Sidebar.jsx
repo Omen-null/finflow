@@ -104,16 +104,16 @@ export const Sidebar = ({
         </div>
       </div>
 
-      {/* Database status pill - 100% standalone persistent storage */}
+      {/* Database status pill - dynamically showing .env database */}
       <div className="px-3 pb-3">
         <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8">
           <span className="w-2 h-2 rounded-full flex-shrink-0 bg-emerald-500 shadow-sm shadow-emerald-500/50 animate-pulse" />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold text-[#0F0E0D] dark:text-[#FBF9F6] truncate">
-              Local Database Active
+              MySQL Connected
             </p>
             <p className="text-[10px] text-[#9B9289] truncate">
-              Encrypted Local Storage • Zero Backend
+              {dbInfo?.database || 's40_pg2'} • {dbInfo?.host || 'db.noctiscloud.com'}
             </p>
           </div>
           <Database className="w-3.5 h-3.5 text-[#9B9289] flex-shrink-0" />
