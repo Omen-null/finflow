@@ -1,41 +1,71 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { clientDb } from '../services/storage';
+import { api, setAuthToken, getAuthToken } from '../services/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => clientDb.getSession());
-  const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('finflow_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [loading, setLoading] = useState(true);
 
+  // Verify session on mount directly with MySQL backend
   useEffect(() => {
-    const session = clientDb.getSession();
-    if (session) {
-      setUser(session);
+    const token = getAuthToken();
+    if (token) {
+      api
+        .getProfile()
+        .then((res) => {
+          if (res.user) {
+            setUser(res.user);
+            localStorage.setItem('finflow_user', JSON.stringify(res.user));
+          }
+        })
+        .catch(() => {
+          // Token expired or invalid
+          logout();
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    } else {
+      setLoading(false);
     }
   }, []);
 
   const login = async (email, password) => {
-    const data = await clientDb.login({ email, password });
+    const data = await api.login({ email, password });
+    setAuthToken(data.token);
     setUser(data.user);
+    localStorage.setItem('finflow_user', JSON.stringify(data.user));
     return data;
   };
 
   const register = async (name, email, password) => {
-    const data = await clientDb.register({ name, email, password });
+    const data = await api.register({ name, email, password });
+    setAuthToken(data.token);
     setUser(data.user);
+    localStorage.setItem('finflow_user', JSON.stringify(data.user));
     return data;
   };
 
   const updateProfile = async ({ name, avatar, currentPassword, newPassword }) => {
-    if (!user?.id) throw new Error('Not authenticated');
-    const updatedUser = await clientDb.updateProfile(user.id, { name, avatar, currentPassword, newPassword });
-    setUser(updatedUser);
-    return updatedUser;
+    const data = await api.updateProfile({ name, avatar, currentPassword, newPassword });
+    setUser(data.user);
+    localStorage.setItem('finflow_user', JSON.stringify(data.user));
+    return data.user;
   };
 
   const logout = () => {
-    clientDb.logout();
+    setAuthToken(null);
     setUser(null);
+    localStorage.removeItem('finflow_user');
+    localStorage.removeItem('finflow_token');
   };
 
   return (
