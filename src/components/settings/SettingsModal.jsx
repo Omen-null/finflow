@@ -39,51 +39,38 @@ export const SettingsModal = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-6 space-y-5">
-          {/* Live MySQL Database Connection Status */}
+          {/* Standalone Persistent Storage Engine Status */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center gap-1.5">
                 <Database className="w-4 h-4 text-[#9B9289]" />
-                MySQL Database Connection
+                Client Database Storage Engine
               </label>
-              <button
-                type="button"
-                onClick={checkDbStatus}
-                className="text-[11px] font-bold text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] underline"
-              >
-                Check Link
-              </button>
+              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                100% Offline Ready
+              </span>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-[#F5F0EA] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Status:</span>
+                <span className="text-[#9B9289]">Storage Mode:</span>
                 <span className="inline-flex items-center gap-1.5 font-bold">
-                  {dbInfo?.connected ? (
-                    <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-600 dark:text-emerald-400">Live & Connected</span>
-                    </>
-                  ) : (
-                    <>
-                      <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
-                      <span className="text-rose-500">Offline / Disconnected</span>
-                    </>
-                  )}
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="text-emerald-600 dark:text-emerald-400">Encrypted Local Persistence</span>
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Active Database:</span>
+                <span className="text-[#9B9289]">Database Engine:</span>
                 <span className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
-                  {dbInfo?.database || 'finflow_db'}
+                  FinFlow Client Storage Engine
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-[#9B9289]">Host & Port:</span>
-                <span className="font-semibold text-[#3A3630] dark:text-[#FBF9F6]">
-                  {dbInfo?.host || 'localhost'}:{dbInfo?.port || 3306}
+                <span className="text-[#9B9289]">Server Dependency:</span>
+                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                  Zero Backend Required (Pure Frontend)
                 </span>
               </div>
             </div>
