@@ -12,6 +12,8 @@ import {
 import { useFinance } from '../../context/FinanceContext';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 
+import { VendorIcon } from '../common/VendorIcon';
+
 export const TransactionTable = ({
   filteredTransactions,
   onEditTransaction,
@@ -130,17 +132,13 @@ export const TransactionTable = ({
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                          className={`w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E8E2DA]/60 dark:border-white/6 ${
                             isIncome
                               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400'
+                              : 'bg-white dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6]'
                           }`}
                         >
-                          {isIncome ? (
-                            <ArrowDownLeft className="w-4 h-4" />
-                          ) : (
-                            <ArrowUpRight className="w-4 h-4" />
-                          )}
+                          <VendorIcon name={t.title} className="w-4.5 h-4.5" isIncome={isIncome} />
                         </div>
                         <div>
                           <p className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{t.title}</p>

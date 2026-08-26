@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Target, Trash2 } from 'lucide-react';
+import { X, Target, Trash2, Plus } from 'lucide-react';
 import { CATEGORIES } from '../../data/mockData';
 import { useFinance } from '../../context/FinanceContext';
 import { formatCurrency, getCurrencySymbol } from '../../utils/formatters';
@@ -21,7 +21,7 @@ export const BudgetModal = ({ isOpen, onClose }) => {
       category,
       allocated: Number(allocated),
       period: 'Monthly',
-      color: '#6366f1',
+      color: '#0F0E0D',
     });
     setAllocated('');
   };
@@ -35,12 +35,12 @@ export const BudgetModal = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2DA] dark:border-white/8">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6]">
-              <Target className="w-5 h-5" />
+            <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+              <Target className="w-5 h-5" strokeWidth={2.5} />
             </div>
             <div>
-              <p className="label-xs mb-0.5">Budget Planner</p>
-              <h3 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">Monthly Category Budgets</h3>
+              <p className="label-xs mb-0.5">Budget Allocation</p>
+              <h3 className="text-base font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">Category Spending Limits</h3>
             </div>
           </div>
           <button
@@ -52,31 +52,33 @@ export const BudgetModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Current Budgets List */}
-        <div className="p-6 max-h-64 overflow-y-auto space-y-4">
-          <h4 className="label-xs">
-            Active Category Budgets
-          </h4>
-          <div className="space-y-2">
-            {budgets.map((b) => (
-              <div
-                key={b.id}
-                className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF9F6] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8"
-              >
-                <div>
-                  <p className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{b.category}</p>
-                  <p className="text-[11px] text-[#9B9289]">
-                    Limit: {formatCurrency(b.allocated, currency)} / {b.period}
-                  </p>
-                </div>
-                <button
-                  onClick={() => deleteBudget(b.id)}
-                  className="p-1.5 text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors"
+        <div className="p-6 max-h-60 overflow-y-auto space-y-3">
+          <h4 className="label-xs">Active Limits in MySQL</h4>
+          {budgets.length === 0 ? (
+            <p className="text-xs text-[#9B9289] text-center py-4">No budget limits active. Create one below.</p>
+          ) : (
+            <div className="space-y-2">
+              {budgets.map((b) => (
+                <div
+                  key={b.id}
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FBF9F6] dark:bg-white/5 border border-[#E8E2DA] dark:border-white/8"
                 >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            ))}
-          </div>
+                  <div>
+                    <p className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{b.category}</p>
+                    <p className="text-[11px] text-[#9B9289] font-semibold">
+                      Limit: {formatCurrency(b.allocated, currency)} / {b.period || 'Monthly'}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => deleteBudget(b.id)}
+                    className="p-1.5 text-[#9B9289] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Add New Budget */}
@@ -84,11 +86,11 @@ export const BudgetModal = ({ isOpen, onClose }) => {
           <h4 className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
             Set New Category Limit
           </h4>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="px-3 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6]"
+              className="px-3.5 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 cursor-pointer"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -96,21 +98,32 @@ export const BudgetModal = ({ isOpen, onClose }) => {
                 </option>
               ))}
             </select>
-            <input
-              type="number"
-              value={allocated}
-              onChange={(e) => setAllocated(e.target.value)}
-              placeholder={`Limit (${symbol})`}
-              min="1"
-              required
-              className="px-3 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-bold text-[#0F0E0D] dark:text-[#FBF9F6]"
-            />
+
+            <div className="relative flex items-center">
+              <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
+                <span className="text-[11px] font-extrabold px-1.5 py-0.5 rounded-lg bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA] dark:border-white/10">
+                  {symbol}
+                </span>
+              </div>
+              <input
+                type="number"
+                value={allocated}
+                onChange={(e) => setAllocated(e.target.value)}
+                placeholder="0.00"
+                min="1"
+                step="any"
+                required
+                className="w-full pl-14 pr-3 py-2.5 bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10"
+              />
+            </div>
           </div>
+
           <button
             type="submit"
-            className="btn-primary w-full py-2.5 text-xs"
+            className="btn-primary w-full py-2.5 text-xs font-extrabold shadow-sidebar-link flex items-center justify-center gap-1.5"
           >
-            Add Category Budget
+            <Plus className="w-4 h-4" strokeWidth={2.5} />
+            <span>Add Category Limit</span>
           </button>
         </form>
       </div>

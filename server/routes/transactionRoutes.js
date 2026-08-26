@@ -4,6 +4,24 @@ import { authenticate } from '../middleware/auth.js';
 
 const router = express.Router();
 
+// Helper to safely format any date into SQL YYYY-MM-DD format
+const sanitizeSqlDate = (val) => {
+  if (!val) return new Date().toISOString().slice(0, 10);
+  try {
+    const str = String(val).trim();
+    if (str.includes('T')) {
+      return str.split('T')[0];
+    }
+    const d = new Date(val);
+    if (!isNaN(d.getTime())) {
+      return d.toISOString().slice(0, 10);
+    }
+    return str.slice(0, 10);
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+};
+
 // All transaction routes are strictly user-isolated
 router.use(authenticate);
 
@@ -12,7 +30,7 @@ router.get('/', async (req, res) => {
   try {
     const pool = getPool();
     const [rows] = await pool.query(
-      'SELECT * FROM transactions WHERE userId = ? ORDER BY date DESC, createdAt DESC',
+      'SELECT id, userId, title, category, amount, type, DATE_FORMAT(date, "%Y-%m-%d") as date, status, paymentMethod, notes, createdAt FROM transactions WHERE userId = ? ORDER BY date DESC, createdAt DESC',
       [req.user.id]
     );
     res.json({ transactions: rows });
@@ -27,12 +45,13 @@ router.post('/', async (req, res) => {
   try {
     const { title, category, amount, type, date, status, paymentMethod, notes } = req.body;
 
-    if (!title || amount === undefined || !category || !type || !date) {
+    if (!title || amount === undefined || !category || !type) {
       return res.status(400).json({ error: 'Missing required transaction fields.' });
     }
 
     const txId = `tx_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
     const finalAmount = type === 'expense' ? -Math.abs(Number(amount)) : Math.abs(Number(amount));
+    const safeDate = sanitizeSqlDate(date);
     const pool = getPool();
 
     await pool.query(
@@ -45,14 +64,17 @@ router.post('/', async (req, res) => {
         category,
         finalAmount,
         type,
-        date,
+        safeDate,
         status || 'completed',
         paymentMethod || 'Credit Card',
         notes || '',
       ]
     );
 
-    const [createdRows] = await pool.query('SELECT * FROM transactions WHERE id = ?', [txId]);
+    const [createdRows] = await pool.query(
+      'SELECT id, userId, title, category, amount, type, DATE_FORMAT(date, "%Y-%m-%d") as date, status, paymentMethod, notes, createdAt FROM transactions WHERE id = ?',
+      [txId]
+    );
     res.status(201).json({ transaction: createdRows[0], message: 'Transaction created successfully.' });
   } catch (error) {
     console.error('[Transactions POST Error]', error);
@@ -77,6 +99,7 @@ router.put('/:id', async (req, res) => {
     const finalAmount = amount !== undefined
       ? (type || current.type) === 'expense' ? -Math.abs(Number(amount)) : Math.abs(Number(amount))
       : current.amount;
+    const safeDate = date !== undefined ? sanitizeSqlDate(date) : sanitizeSqlDate(current.date);
 
     await pool.query(
       `UPDATE transactions 
@@ -87,7 +110,7 @@ router.put('/:id', async (req, res) => {
         category || current.category,
         finalAmount,
         type || current.type,
-        date || current.date,
+        safeDate,
         status || current.status,
         paymentMethod || current.paymentMethod,
         notes !== undefined ? notes : current.notes,
@@ -96,7 +119,10 @@ router.put('/:id', async (req, res) => {
       ]
     );
 
-    const [updatedRows] = await pool.query('SELECT * FROM transactions WHERE id = ?', [id]);
+    const [updatedRows] = await pool.query(
+      'SELECT id, userId, title, category, amount, type, DATE_FORMAT(date, "%Y-%m-%d") as date, status, paymentMethod, notes, createdAt FROM transactions WHERE id = ?',
+      [id]
+    );
     res.json({ transaction: updatedRows[0], message: 'Transaction updated successfully.' });
   } catch (error) {
     console.error('[Transactions PUT Error]', error);

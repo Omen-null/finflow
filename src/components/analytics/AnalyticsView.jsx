@@ -231,8 +231,8 @@ export const AnalyticsView = () => {
         <div className="lustre-card p-5">
           <div className="flex items-center justify-between text-xs font-bold text-[#9B9289] mb-2">
             <span className="label-xs">AVG TRANSACTION TICKET</span>
-            <div className="p-1.5 rounded-xl bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6]">
-              <Zap className="w-4 h-4" />
+            <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/40">
+              <Zap className="w-4 h-4" strokeWidth={2.5} />
             </div>
           </div>
           <p className="text-2xl sm:text-3xl font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">

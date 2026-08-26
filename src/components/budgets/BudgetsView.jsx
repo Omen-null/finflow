@@ -63,11 +63,11 @@ export const BudgetsView = ({ onOpenBudgetModal }) => {
       {/* Budget Cards Grid */}
       {budgets.length === 0 ? (
         <div className="lustre-card p-12 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-[#F5F0EA] dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6] flex items-center justify-center mx-auto mb-3">
-            <Target className="w-6 h-6" />
+          <div className="w-14 h-14 rounded-3xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-center mx-auto mb-3.5 shadow-sm">
+            <Target className="w-7 h-7" strokeWidth={2.2} />
           </div>
           <h3 className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">No budget limits created yet</h3>
-          <p className="text-xs text-[#9B9289] mt-1">Add budget limits to track expenses in real-time.</p>
+          <p className="text-xs text-[#9B9289] mt-1 font-medium">Add category spending targets to track real-time thresholds in MySQL.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
