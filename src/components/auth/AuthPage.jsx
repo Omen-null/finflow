@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Mail, Lock, User, ArrowRight, AlertCircle, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, AlertCircle, ShieldCheck, TrendingUp, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 // Beautiful brand logo for auth page
 const AuthLogo = () => (
   <div className="flex items-center justify-center gap-3 mb-2">
-    <div className="w-12 h-12 rounded-3xl bg-[#0F0E0D] dark:bg-[#FBF9F6] flex items-center justify-center shadow-sidebar-link">
+    <div className="w-12 h-12 rounded-2xl bg-[#0F0E0D] dark:bg-[#FBF9F6] flex items-center justify-center shadow-sidebar-link">
       <TrendingUp className="w-6 h-6 text-[#FBF9F6] dark:text-[#0F0E0D]" strokeWidth={2.5} />
     </div>
     <div>
@@ -24,6 +24,7 @@ export const AuthPage = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -52,7 +53,7 @@ export const AuthPage = () => {
         await register(name, email, password);
       }
     } catch (err) {
-      setError(err.message || 'Authentication failed. Make sure MySQL is running.');
+      setError(err.message || 'Authentication error. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -60,20 +61,20 @@ export const AuthPage = () => {
 
   return (
     <div className="min-h-screen bg-[#F5F0EA] dark:bg-[#111111] flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        {/* Logo */}
+      <div className="w-full max-w-sm animate-fade-in">
+        {/* Brand Logo Header */}
         <div className="text-center mb-8">
           <AuthLogo />
-          <p className="text-sm text-[#9B9289] mt-3 leading-relaxed">
+          <p className="text-xs text-[#9B9289] font-medium mt-2 leading-relaxed">
             {mode === 'login'
-              ? 'Sign in to your personal MySQL financial workspace.'
-              : 'Create a secure account backed by MySQL database.'}
+              ? 'Sign in to access your personal financial ledger.'
+              : 'Create a local persistent financial ledger account.'}
           </p>
         </div>
 
-        {/* Card */}
+        {/* Card Container */}
         <div className="lustre-card p-6 space-y-5">
-          {/* Tab switcher */}
+          {/* Tab Switcher (Sign In / Register) */}
           <div className="grid grid-cols-2 gap-1 p-1 bg-[#F5F0EA] dark:bg-white/6 rounded-2xl">
             <button
               type="button"
@@ -99,7 +100,7 @@ export const AuthPage = () => {
             </button>
           </div>
 
-          {/* Error */}
+          {/* Error Alert */}
           {error && (
             <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/40 flex items-center gap-2.5 text-xs font-semibold text-rose-700 dark:text-rose-400">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -107,22 +108,24 @@ export const AuthPage = () => {
             </div>
           )}
 
-          {/* Form */}
+          {/* Auth Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
                 <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
                   Full Name
                 </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-[#9B9289] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <div className="relative flex items-center">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9B9289]">
+                    <User className="w-4.5 h-4.5" strokeWidth={2} />
+                  </div>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
+                    placeholder="e.g. Alex Silva"
                     required
-                    className="lustre-input pl-10"
+                    className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                   />
                 </div>
               </div>
@@ -132,15 +135,17 @@ export const AuthPage = () => {
               <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
                 Email Address
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#9B9289] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="relative flex items-center">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9B9289]">
+                  <Mail className="w-4.5 h-4.5" strokeWidth={2} />
+                </div>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@email.com"
                   required
-                  className="lustre-input pl-10"
+                  className="w-full pl-11 pr-4 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                 />
               </div>
             </div>
@@ -149,26 +154,40 @@ export const AuthPage = () => {
               <label className="block text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] mb-1.5">
                 Password
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[#9B9289] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="relative flex items-center">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9B9289]">
+                  <Lock className="w-4.5 h-4.5" strokeWidth={2} />
+                </div>
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 6 characters"
                   required
-                  className="lustre-input pl-10"
+                  className="w-full pl-11 pr-10 py-2.5 bg-[#FBF9F6] dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/10 rounded-xl text-xs font-semibold text-[#0F0E0D] dark:text-[#FBF9F6] placeholder-[#9B9289] focus:outline-none focus:ring-2 focus:ring-[#0F0E0D]/10 dark:focus:ring-white/10 transition-all"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] transition-colors"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" strokeWidth={2} />
+                  ) : (
+                    <Eye className="w-4 h-4" strokeWidth={2} />
+                  )}
+                </button>
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3 text-sm disabled:opacity-50"
+              className="btn-primary w-full py-2.5 text-xs font-extrabold mt-2 shadow-sidebar-link disabled:opacity-50"
             >
               {loading ? (
-                <span>Connecting to MySQL...</span>
+                <span>Loading...</span>
               ) : (
                 <>
                   <span>{mode === 'login' ? 'Sign In' : 'Create Account'}</span>
@@ -178,10 +197,10 @@ export const AuthPage = () => {
             </button>
           </form>
 
-          {/* Footer note */}
-          <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#9B9289]">
+          {/* Security badge footer */}
+          <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#9B9289] border-t border-[#E8E2DA]/60 dark:border-white/6">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>bcrypt + JWT secured. Direct MySQL persistence.</span>
+            <span>Encrypted Local Storage • 100% Offline Ready</span>
           </div>
         </div>
       </div>
