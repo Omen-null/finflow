@@ -5,14 +5,25 @@ import {
   PieChart,
   Target,
   Sparkles,
-  Wallet,
   Settings,
-  HelpCircle,
   TrendingUp,
-  X
+  X,
+  LogIn,
+  Database,
+  LogOut,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
-export const Sidebar = ({ activeTab, setActiveTab, isMobileOpen, setIsMobileOpen, openSettings }) => {
+export const Sidebar = ({
+  activeTab,
+  setActiveTab,
+  isMobileOpen,
+  setIsMobileOpen,
+  openSettings,
+  openAuthModal,
+}) => {
+  const { user, isAuthenticated, logout } = useAuth();
+
   const navItems = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
     { id: 'transactions', label: 'Transactions', icon: ReceiptText },
@@ -47,7 +58,7 @@ export const Sidebar = ({ activeTab, setActiveTab, isMobileOpen, setIsMobileOpen
                 FinFlow
               </span>
               <span className="text-[10px] block font-semibold text-slate-400 tracking-wider uppercase">
-                Enterprise SaaS
+                MySQL Full-Stack
               </span>
             </div>
           </div>
@@ -102,30 +113,53 @@ export const Sidebar = ({ activeTab, setActiveTab, isMobileOpen, setIsMobileOpen
           </button>
         </div>
 
-        {/* Pro Banner Card */}
+        {/* Database Status Banner */}
         <div className="p-4 m-4 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-indigo-600/5 to-purple-500/10 border border-indigo-500/20">
-          <div className="flex items-center gap-2 mb-2">
-            <Sparkles className="w-4 h-4 text-indigo-500" />
-            <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">FinFlow Pro Plan</span>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Database className="w-4 h-4 text-indigo-500" />
+            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">MySQL Database</span>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
-            Real-time multi-currency syncing and automated tax compliance ready.
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
+            {isAuthenticated
+              ? `Connected to finflow_db for ${user.email}`
+              : 'Sign in to store transactions in MySQL tables.'}
           </p>
-          <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2">
-            <div className="bg-indigo-500 h-full w-[82%]" />
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[11px] text-slate-500 font-semibold">
+              {isAuthenticated ? 'Live Auth Session' : 'Guest Demo Mode'}
+            </span>
           </div>
-          <span className="text-[11px] text-slate-400 font-medium">8,200 / 10,000 API Syncs</span>
         </div>
 
         {/* User Card */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 font-semibold flex items-center justify-center text-sm border border-indigo-500/30">
-            JD
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">Julian Drake</p>
-            <p className="text-xs text-slate-400 truncate">julian@finflow.io</p>
-          </div>
+        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          {isAuthenticated ? (
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs flex-shrink-0 shadow-sm">
+                {user.name.slice(0, 2).toUpperCase()}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{user.name}</p>
+                <p className="text-[11px] text-slate-400 truncate">{user.email}</p>
+              </div>
+              <button
+                onClick={logout}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                title="Log Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={openAuthModal}
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>Sign In / Register</span>
+            </button>
+          )}
         </div>
       </aside>
     </>

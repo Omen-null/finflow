@@ -13,8 +13,10 @@ import { BudgetModal } from './components/budgets/BudgetModal';
 import { BudgetsView } from './components/budgets/BudgetsView';
 import { AnalyticsView } from './components/analytics/AnalyticsView';
 import { SettingsModal } from './components/settings/SettingsModal';
+import { AuthModal } from './components/auth/AuthModal';
 import { Toast } from './components/common/Toast';
 import { useFinance } from './context/FinanceContext';
+import { useAuth } from './context/AuthContext';
 import { formatCurrency } from './utils/formatters';
 import {
   Wallet,
@@ -24,10 +26,13 @@ import {
   Plus,
   ArrowRight,
   TrendingUp,
+  Database,
+  LogIn,
 } from 'lucide-react';
 
 function App() {
   const { transactions, summary, currency } = useFinance();
+  const { user, isAuthenticated } = useAuth();
 
   // Navigation State
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -38,6 +43,7 @@ function App() {
   const [editingTx, setEditingTx] = useState(null);
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   // Filters State for Transactions Tab
   const [searchQuery, setSearchQuery] = useState('');
@@ -107,6 +113,7 @@ function App() {
         isMobileOpen={isMobileOpen}
         setIsMobileOpen={setIsMobileOpen}
         openSettings={() => setIsSettingsOpen(true)}
+        openAuthModal={() => setIsAuthModalOpen(true)}
       />
 
       {/* Main Layout Area */}
@@ -116,10 +123,37 @@ function App() {
           setIsMobileOpen={setIsMobileOpen}
           openAddModal={handleOpenAddTx}
           openSettings={() => setIsSettingsOpen(true)}
+          openAuthModal={() => setIsAuthModalOpen(true)}
         />
 
         {/* Dynamic Page Content */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+          {/* Guest MySQL Notice Banner */}
+          {!isAuthenticated && (
+            <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-indigo-500/10 border border-indigo-500/20 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
+                  <Database className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                    You are in Guest Demo Mode
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Create a free MySQL account to store your private real-world financial records.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsAuthModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Connect MySQL Account</span>
+              </button>
+            </div>
+          )}
+
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6 animate-fade-in">
@@ -127,10 +161,12 @@ function App() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                    Financial Intelligence Overview
+                    {isAuthenticated ? `Welcome, ${user.name}` : 'Financial Intelligence Overview'}
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                    Real-time consolidated balance, runway velocity, and operational performance.
+                    {isAuthenticated
+                      ? 'Live real-time MySQL Ledger & Cashflow Analytics'
+                      : 'Real-time consolidated balance, runway velocity, and operational performance.'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -304,6 +340,11 @@ function App() {
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
+      />
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
       />
 
       {/* Global Toast Alerts */}

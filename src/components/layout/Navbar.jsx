@@ -4,18 +4,21 @@ import {
   Sun,
   Moon,
   Plus,
-  Bell,
   Download,
-  Search,
-  SlidersHorizontal,
+  LogIn,
+  User,
+  LogOut,
+  Database,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useFinance } from '../../context/FinanceContext';
+import { useAuth } from '../../context/AuthContext';
 import { exportToCSV } from '../../utils/formatters';
 
-export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings }) => {
+export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings, openAuthModal }) => {
   const { theme, toggleTheme } = useTheme();
   const { transactions, currency, setCurrency } = useFinance();
+  const { user, isAuthenticated, logout } = useAuth();
 
   const handleExport = () => {
     exportToCSV(transactions, `finflow_export_${new Date().toISOString().slice(0, 10)}.csv`);
@@ -36,7 +39,9 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings }) => {
         <div className="hidden sm:flex items-center gap-2 text-sm text-slate-500">
           <span className="font-medium text-slate-700 dark:text-slate-300">Financial Hub</span>
           <span>/</span>
-          <span className="text-indigo-600 dark:text-indigo-400 font-medium">Production Workspace</span>
+          <span className="text-indigo-600 dark:text-indigo-400 font-medium">
+            {isAuthenticated ? `${user?.name}'s MySQL Ledger` : 'Demo Workspace'}
+          </span>
         </div>
       </div>
 
@@ -56,7 +61,7 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings }) => {
         {/* Export CSV Button */}
         <button
           onClick={handleExport}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/60 shadow-sm transition-colors"
+          className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/60 shadow-sm transition-colors"
           title="Export records to CSV"
         >
           <Download className="w-3.5 h-3.5 text-slate-500" />
@@ -66,7 +71,7 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings }) => {
         {/* Dark/Light Toggle */}
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
+          className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-200 dark:border-slate-700"
           title="Toggle Theme"
           aria-label="Toggle Theme"
         >
@@ -76,6 +81,30 @@ export const Navbar = ({ setIsMobileOpen, openAddModal, openSettings }) => {
             <Moon className="w-4 h-4 text-slate-600" />
           )}
         </button>
+
+        {/* Auth Button or User Menu */}
+        {isAuthenticated ? (
+          <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 p-1 pl-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 max-w-[100px] truncate hidden sm:inline">
+              {user.name.split(' ')[0]}
+            </span>
+            <button
+              onClick={logout}
+              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-700 transition-colors"
+              title="Sign Out"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={openAuthModal}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 transition-colors"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            <span>Sign In / MySQL</span>
+          </button>
+        )}
 
         {/* Quick Add Transaction Button */}
         <button
