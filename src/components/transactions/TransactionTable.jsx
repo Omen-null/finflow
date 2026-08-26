@@ -1,8 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   ArrowUpDown,
-  ArrowUpRight,
-  ArrowDownLeft,
   Edit2,
   Trash2,
   ChevronLeft,
@@ -11,7 +9,6 @@ import {
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { formatCurrency, formatDate } from '../../utils/formatters';
-
 import { VendorIcon } from '../common/VendorIcon';
 
 export const TransactionTable = ({
@@ -65,7 +62,7 @@ export const TransactionTable = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           {/* Table Header */}
-          <thead className="bg-[#F5F0EA] dark:bg-white/5 border-b border-[#E8E2DA] dark:border-white/8 text-[#9B9289] uppercase font-extrabold text-[10px] tracking-wider">
+          <thead className="bg-[#F5F0EA] dark:bg-white/5 border-b border-[#E8E2DA] dark:border-white/10 text-[#6B645C] dark:text-[#A39B92] uppercase font-extrabold text-[10px] tracking-wider">
             <tr>
               <th
                 onClick={() => handleSort('title')}
@@ -112,11 +109,11 @@ export const TransactionTable = ({
           <tbody className="divide-y divide-[#E8E2DA]/60 dark:divide-white/6 font-medium">
             {paginatedData.length === 0 ? (
               <tr>
-                <td colSpan="6" className="py-12 text-center text-[#9B9289]">
+                <td colSpan="6" className="py-12 text-center text-[#6B645C] dark:text-[#A39B92]">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <Receipt className="w-8 h-8 text-[#9B9289]/40" />
+                    <Receipt className="w-8 h-8 opacity-40" />
                     <p className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">No transactions recorded yet</p>
-                    <p className="text-xs text-[#9B9289]">Add your first transaction using the button above.</p>
+                    <p className="text-xs text-[#6B645C] dark:text-[#A39B92]">Add your first entry using the Add Transaction button.</p>
                   </div>
                 </td>
               </tr>
@@ -126,24 +123,24 @@ export const TransactionTable = ({
                 return (
                   <tr
                     key={t.id}
-                    className="hover:bg-[#F5F0EA]/60 dark:hover:bg-white/4 transition-colors group"
+                    className="hover:bg-[#F5F0EA]/70 dark:hover:bg-white/6 transition-colors group"
                   >
                     {/* Title & icon */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E8E2DA]/60 dark:border-white/6 ${
+                          className={`w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E8E2DA]/60 dark:border-white/10 ${
                             isIncome
                               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-white dark:bg-white/8 text-[#0F0E0D] dark:text-[#FBF9F6]'
+                              : 'bg-white dark:bg-[#222222] text-[#0F0E0D] dark:text-[#FBF9F6]'
                           }`}
                         >
                           <VendorIcon name={t.title} className="w-4.5 h-4.5" isIncome={isIncome} />
                         </div>
                         <div>
-                          <p className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{t.title}</p>
+                          <p className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] text-xs leading-tight">{t.title}</p>
                           {t.notes && (
-                            <p className="text-[11px] text-[#9B9289] line-clamp-1 max-w-xs">
+                            <p className="text-[11px] text-[#6B645C] dark:text-[#A39B92] line-clamp-1 max-w-xs mt-0.5">
                               {t.notes}
                             </p>
                           )}
@@ -153,19 +150,19 @@ export const TransactionTable = ({
 
                     {/* Category */}
                     <td className="py-3.5 px-4">
-                      <span className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5F0EA] dark:bg-white/8 text-[#3A3630] dark:text-[#9B9289]">
+                      <span className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#F5F0EA] dark:bg-white/10 text-[#0F0E0D] dark:text-[#FBF9F6] border border-[#E8E2DA]/60 dark:border-white/10">
                         {t.category}
                       </span>
                     </td>
 
                     {/* Date */}
-                    <td className="py-3.5 px-4 text-[#9B9289] whitespace-nowrap text-xs font-semibold">
+                    <td className="py-3.5 px-4 text-[#6B645C] dark:text-[#A39B92] whitespace-nowrap text-xs font-bold">
                       {formatDate(t.date)}
                     </td>
 
                     {/* Payment Method */}
-                    <td className="py-3.5 px-4 text-[#9B9289] whitespace-nowrap">
-                      <span className="text-xs font-medium">
+                    <td className="py-3.5 px-4 text-[#0F0E0D] dark:text-[#FBF9F6] whitespace-nowrap">
+                      <span className="text-xs font-bold">
                         {t.paymentMethod || 'Credit Card'}
                       </span>
                     </td>
@@ -188,14 +185,14 @@ export const TransactionTable = ({
                       <div className="flex items-center justify-center gap-1.5 opacity-90 group-hover:opacity-100">
                         <button
                           onClick={() => onEditTransaction(t)}
-                          className="p-1.5 rounded-xl text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] hover:bg-[#F5F0EA] dark:hover:bg-white/8 transition-colors"
+                          className="p-1.5 rounded-xl text-[#6B645C] dark:text-[#A39B92] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] hover:bg-[#F5F0EA] dark:hover:bg-white/10 transition-colors"
                           title="Edit transaction"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => deleteTransaction(t.id)}
-                          className="p-1.5 rounded-xl text-[#9B9289] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                          className="p-1.5 rounded-xl text-[#6B645C] dark:text-[#A39B92] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                           title="Delete transaction"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -212,10 +209,10 @@ export const TransactionTable = ({
 
       {/* Pagination Footer */}
       {showPagination && totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 bg-[#F5F0EA] dark:bg-white/5 border-t border-[#E8E2DA] dark:border-white/8 text-xs font-bold text-[#9B9289]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#F5F0EA] dark:bg-white/5 border-t border-[#E8E2DA] dark:border-white/10 text-xs font-bold text-[#6B645C] dark:text-[#A39B92]">
           <span>
-            Page <span className="text-[#0F0E0D] dark:text-[#FBF9F6]">{currentPage}</span> of{' '}
-            <span className="text-[#0F0E0D] dark:text-[#FBF9F6]">{totalPages}</span> ({sortedTransactions.length} entries)
+            Page <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{currentPage}</span> of{' '}
+            <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold">{totalPages}</span> ({sortedTransactions.length} entries)
           </span>
           <div className="flex items-center gap-1">
             <button

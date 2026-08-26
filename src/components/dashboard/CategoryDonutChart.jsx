@@ -13,9 +13,9 @@ export const CategoryDonutChart = () => {
       const data = payload[0];
       const percent = totalExpense > 0 ? Math.round((data.value / totalExpense) * 100) : 0;
       return (
-        <div className="bg-white dark:bg-[#1A1A1A] border border-[#E8E2DA] dark:border-white/8 p-2.5 rounded-2xl shadow-card text-xs space-y-1">
-          <p className="font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">{data.name}</p>
-          <p className="text-[#3A3630] dark:text-[#9B9289] font-bold">
+        <div className="bg-[#0F0E0D] text-[#FBF9F6] border border-white/10 p-2.5 rounded-2xl shadow-2xl text-xs space-y-1">
+          <p className="font-extrabold text-sm">{data.name}</p>
+          <p className="text-[#C4FB6D] font-extrabold">
             {formatCurrency(data.value, currency)} ({percent}%)
           </p>
         </div>
@@ -35,7 +35,7 @@ export const CategoryDonutChart = () => {
 
       <div className="h-52 relative">
         {categoryBreakdown.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-[#9B9289]">
+          <div className="h-full flex items-center justify-center text-xs text-[#6B645C] dark:text-[#A39B92] font-semibold">
             No expense records logged yet.
           </div>
         ) : (
@@ -59,7 +59,7 @@ export const CategoryDonutChart = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] uppercase font-extrabold text-[#9B9289]">Total Spent</span>
+              <span className="text-[10px] uppercase font-extrabold text-[#6B645C] dark:text-[#A39B92]">Total Spent</span>
               <span className="text-sm font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6]">
                 {formatCurrency(totalExpense, currency)}
               </span>
@@ -69,11 +69,11 @@ export const CategoryDonutChart = () => {
       </div>
 
       {/* Category Legend List */}
-      <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#E8E2DA] dark:border-white/8 text-xs">
+      <div className="grid grid-cols-2 gap-2.5 mt-4 pt-3 border-t border-[#E8E2DA] dark:border-white/10 text-xs">
         {categoryBreakdown.slice(0, 4).map((item) => (
           <div key={item.name} className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
-            <span className="text-[#3A3630] dark:text-[#9B9289] truncate">{item.name}</span>
+            <span className="text-[#0F0E0D] dark:text-[#FBF9F6] font-bold text-xs truncate">{item.name}</span>
           </div>
         ))}
       </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useFinance } from '../../context/FinanceContext';
 import { formatCurrency } from '../../utils/formatters';
-import { Target, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 
 export const BudgetProgressList = ({ onOpenBudgetModal }) => {
   const { budgets, transactions, currency } = useFinance();
@@ -24,7 +24,7 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
         </div>
         <button
           onClick={onOpenBudgetModal}
-          className="text-xs font-extrabold text-[#3A3630] dark:text-[#9B9289] hover:text-[#0F0E0D] dark:hover:text-[#FBF9F6] transition-colors"
+          className="text-xs font-extrabold text-[#0F0E0D] dark:text-[#FBF9F6] bg-[#F5F0EA] dark:bg-white/10 px-2.5 py-1 rounded-xl hover:bg-[#EDE8E1] dark:hover:bg-white/15 transition-colors border border-[#E8E2DA] dark:border-white/10"
         >
           Manage
         </button>
@@ -47,8 +47,8 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
                     </span>
                   )}
                 </div>
-                <span className="text-[#9B9289]">
-                  <span className={isOverBudget ? 'text-rose-500 font-extrabold' : 'text-[#3A3630] dark:text-[#FBF9F6] font-extrabold'}>
+                <span className="text-[#6B645C] dark:text-[#A39B92] font-semibold">
+                  <span className={isOverBudget ? 'text-rose-500 font-extrabold' : 'text-[#0F0E0D] dark:text-[#FBF9F6] font-extrabold'}>
                     {formatCurrency(spent, currency)}
                   </span>{' '}
                   / {formatCurrency(budget.allocated, currency)}
@@ -56,7 +56,7 @@ export const BudgetProgressList = ({ onOpenBudgetModal }) => {
               </div>
 
               {/* Progress Track */}
-              <div className="w-full bg-[#F5F0EA] dark:bg-white/8 h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-[#F5F0EA] dark:bg-white/10 h-2 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isOverBudget
