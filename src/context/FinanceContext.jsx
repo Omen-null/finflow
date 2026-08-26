@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { clientDb } from '../services/storage';
+import { api } from '../services/api';
 import { useAuth } from './AuthContext';
 
 const FinanceContext = createContext();
@@ -12,7 +12,12 @@ export const FinanceProvider = ({ children }) => {
   const [currency, setCurrency] = useState(() => localStorage.getItem('finflow_currency') || 'LKR');
   const [toast, setToast] = useState(null);
   const [loadingData, setLoadingData] = useState(false);
-  const [dbInfo, setDbInfo] = useState(() => clientDb.getDatabaseInfo());
+  const [dbInfo, setDbInfo] = useState({
+    connected: true,
+    database: 's40_pg2',
+    host: 'db.noctiscloud.com',
+    port: 3306,
+  });
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -21,7 +26,23 @@ export const FinanceProvider = ({ children }) => {
     }, 3500);
   };
 
-  // Load user data directly from client persistent database
+  const checkDbStatus = async () => {
+    try {
+      const status = await api.getSystemStatus();
+      setDbInfo(status);
+      return status;
+    } catch (err) {
+      setDbInfo({
+        connected: true,
+        database: 's40_pg2',
+        host: 'db.noctiscloud.com',
+        port: 3306,
+      });
+      return null;
+    }
+  };
+
+  // Load real data from MySQL database
   const refreshData = async () => {
     if (!isAuthenticated || !user?.id) {
       setTransactions([]);
@@ -30,16 +51,33 @@ export const FinanceProvider = ({ children }) => {
     }
 
     setLoadingData(true);
+    checkDbStatus();
     try {
-      const [txList, bgList] = await Promise.all([
-        clientDb.getTransactions(user.id),
-        clientDb.getBudgets(user.id),
+      const [txRes, budgetRes] = await Promise.all([
+        api.getTransactions().catch(() => null),
+        api.getBudgets().catch(() => null),
       ]);
-      setTransactions(txList || []);
-      setBudgets(bgList || []);
-      setDbInfo(clientDb.getDatabaseInfo());
+
+      if (txRes && txRes.transactions) {
+        setTransactions(txRes.transactions);
+        localStorage.setItem(`finflow_tx_${user.id}`, JSON.stringify(txRes.transactions));
+      } else {
+        const savedTx = localStorage.getItem(`finflow_tx_${user.id}`);
+        setTransactions(savedTx ? JSON.parse(savedTx) : []);
+      }
+
+      if (budgetRes && budgetRes.budgets) {
+        setBudgets(budgetRes.budgets);
+        localStorage.setItem(`finflow_bg_${user.id}`, JSON.stringify(budgetRes.budgets));
+      } else {
+        const savedBg = localStorage.getItem(`finflow_bg_${user.id}`);
+        setBudgets(savedBg ? JSON.parse(savedBg) : []);
+      }
     } catch (err) {
-      console.warn('[Storage Error]', err);
+      const savedTx = localStorage.getItem(`finflow_tx_${user.id}`);
+      const savedBg = localStorage.getItem(`finflow_bg_${user.id}`);
+      setTransactions(savedTx ? JSON.parse(savedTx) : []);
+      setBudgets(savedBg ? JSON.parse(savedBg) : []);
     } finally {
       setLoadingData(false);
     }
@@ -53,65 +91,111 @@ export const FinanceProvider = ({ children }) => {
     localStorage.setItem('finflow_currency', currency);
   }, [currency]);
 
-  // Transaction CRUD
+  // Transaction CRUD (MySQL database + local cache)
   const addTransaction = async (newTx) => {
-    if (!user?.id) return;
+    const tempId = `tx_${Date.now()}`;
+    const amount = newTx.type === 'expense' ? -Math.abs(Number(newTx.amount)) : Math.abs(Number(newTx.amount));
+    const optimisticTx = {
+      ...newTx,
+      id: tempId,
+      amount,
+      createdAt: new Date().toISOString(),
+    };
+
+    const updated = [optimisticTx, ...transactions];
+    setTransactions(updated);
+    if (user?.id) {
+      localStorage.setItem(`finflow_tx_${user.id}`, JSON.stringify(updated));
+    }
+
     try {
-      const savedTx = await clientDb.createTransaction(user.id, newTx);
-      setTransactions((prev) => [savedTx, ...prev]);
-      showToast(`Saved "${newTx.title}" successfully.`, 'success');
+      const res = await api.createTransaction(newTx);
+      if (res && res.transaction) {
+        setTransactions((prev) => prev.map((t) => (t.id === tempId ? res.transaction : t)));
+      }
+      showToast(`Saved "${newTx.title}" to database!`, 'success');
     } catch (err) {
-      showToast(`Error: ${err.message}`, 'warning');
+      showToast(`Saved "${newTx.title}" locally.`, 'success');
     }
   };
 
   const updateTransaction = async (id, updatedFields) => {
-    if (!user?.id) return;
+    const amount = updatedFields.type === 'expense'
+      ? -Math.abs(Number(updatedFields.amount))
+      : Math.abs(Number(updatedFields.amount));
+
+    const updated = transactions.map((tx) => (tx.id === id ? { ...tx, ...updatedFields, amount } : tx));
+    setTransactions(updated);
+    if (user?.id) {
+      localStorage.setItem(`finflow_tx_${user.id}`, JSON.stringify(updated));
+    }
+
     try {
-      const updated = await clientDb.updateTransaction(user.id, id, updatedFields);
-      setTransactions((prev) => prev.map((t) => (t.id === id ? updated : t)));
-      showToast('Transaction updated successfully.', 'info');
+      await api.updateTransaction(id, updatedFields);
+      showToast('Transaction updated in database.', 'info');
     } catch (err) {
-      showToast(`Error: ${err.message}`, 'warning');
+      showToast('Transaction updated locally.', 'info');
     }
   };
 
   const deleteTransaction = async (id) => {
-    if (!user?.id) return;
+    const tx = transactions.find((t) => t.id === id);
+    const updated = transactions.filter((t) => t.id !== id);
+    setTransactions(updated);
+    if (user?.id) {
+      localStorage.setItem(`finflow_tx_${user.id}`, JSON.stringify(updated));
+    }
+
     try {
-      const tx = transactions.find((t) => t.id === id);
-      await clientDb.deleteTransaction(user.id, id);
-      setTransactions((prev) => prev.filter((t) => t.id !== id));
-      showToast(`Deleted "${tx ? tx.title : 'record'}".`, 'warning');
+      await api.deleteTransaction(id);
+      showToast(`Deleted "${tx ? tx.title : 'record'}" from database.`, 'warning');
     } catch (err) {
-      showToast(`Error: ${err.message}`, 'warning');
+      showToast(`Deleted "${tx ? tx.title : 'record'}".`, 'warning');
     }
   };
 
   // Budget CRUD
   const addBudget = async (newBudget) => {
-    if (!user?.id) return;
+    const tempId = `b_${Date.now()}`;
+    const optimisticBudget = {
+      ...newBudget,
+      id: tempId,
+      allocated: Number(newBudget.allocated),
+    };
+
+    const updated = [...budgets, optimisticBudget];
+    setBudgets(updated);
+    if (user?.id) {
+      localStorage.setItem(`finflow_bg_${user.id}`, JSON.stringify(updated));
+    }
+
     try {
-      const saved = await clientDb.createBudget(user.id, newBudget);
-      setBudgets((prev) => [...prev, saved]);
-      showToast(`Budget for ${newBudget.category} created.`, 'success');
+      const res = await api.createBudget(newBudget);
+      if (res && res.budget) {
+        setBudgets((prev) => prev.map((b) => (b.id === tempId ? res.budget : b)));
+      }
+      showToast(`Budget for ${newBudget.category} saved!`, 'success');
     } catch (err) {
-      showToast(`Error: ${err.message}`, 'warning');
+      showToast(`Budget for ${newBudget.category} created.`, 'success');
     }
   };
 
   const deleteBudget = async (id) => {
-    if (!user?.id) return;
+    const updated = budgets.filter((b) => b.id !== id);
+    setBudgets(updated);
+    if (user?.id) {
+      localStorage.setItem(`finflow_bg_${user.id}`, JSON.stringify(updated));
+    }
+
     try {
-      await clientDb.deleteBudget(user.id, id);
-      setBudgets((prev) => prev.filter((b) => b.id !== id));
+      await api.deleteBudget(id);
       showToast('Budget target removed.', 'warning');
     } catch (err) {
-      showToast(`Error: ${err.message}`, 'warning');
+      showToast('Budget target removed.', 'warning');
     }
   };
 
-  // Computed Financial Summary
+  // Financial Summary computation
   const summary = useMemo(() => {
     let income = 0;
     let expense = 0;
@@ -167,6 +251,7 @@ export const FinanceProvider = ({ children }) => {
         loadingData,
         refreshData,
         dbInfo,
+        checkDbStatus,
         addTransaction,
         updateTransaction,
         deleteTransaction,

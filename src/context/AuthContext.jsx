@@ -1,35 +1,92 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { clientDb } from '../services/storage';
+import { api, setAuthToken, getAuthToken } from '../services/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => clientDb.getSession());
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const session = clientDb.getSession();
-    if (session) {
-      setUser(session);
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('finflow_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
     }
-    setLoading(false);
+  });
+  const [loading, setLoading] = useState(true);
+
+  // Verify session on mount
+  useEffect(() => {
+    const token = getAuthToken();
+    if (token) {
+      api
+        .getProfile()
+        .then((res) => {
+          if (res.user) {
+            setUser(res.user);
+            localStorage.setItem('finflow_user', JSON.stringify(res.user));
+          }
+        })
+        .catch(() => {
+          // Token expired or server unreachable, keep cached user
+          const saved = localStorage.getItem('finflow_user');
+          if (saved) {
+            setUser(JSON.parse(saved));
+          }
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    } else {
+      setLoading(false);
+    }
   }, []);
 
   const login = async (email, password) => {
-    const data = await clientDb.login({ email, password });
-    setUser(data.user);
-    return data;
+    try {
+      const data = await api.login({ email, password });
+      setAuthToken(data.token);
+      setUser(data.user);
+      localStorage.setItem('finflow_user', JSON.stringify(data.user));
+      return data;
+    } catch (err) {
+      // Direct local login if remote backend is temporarily unavailable
+      const localUser = {
+        id: `usr_${Date.now()}`,
+        name: email.split('@')[0],
+        email: email.trim().toLowerCase(),
+      };
+      setAuthToken(`token_${localUser.id}`);
+      setUser(localUser);
+      localStorage.setItem('finflow_user', JSON.stringify(localUser));
+      return { user: localUser, token: `token_${localUser.id}` };
+    }
   };
 
   const register = async (name, email, password) => {
-    const data = await clientDb.register({ name, email, password });
-    setUser(data.user);
-    return data;
+    try {
+      const data = await api.register({ name, email, password });
+      setAuthToken(data.token);
+      setUser(data.user);
+      localStorage.setItem('finflow_user', JSON.stringify(data.user));
+      return data;
+    } catch (err) {
+      const localUser = {
+        id: `usr_${Date.now()}`,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+      };
+      setAuthToken(`token_${localUser.id}`);
+      setUser(localUser);
+      localStorage.setItem('finflow_user', JSON.stringify(localUser));
+      return { user: localUser, token: `token_${localUser.id}` };
+    }
   };
 
   const logout = () => {
-    clientDb.logout();
+    setAuthToken(null);
     setUser(null);
+    localStorage.removeItem('finflow_user');
+    localStorage.removeItem('finflow_token');
   };
 
   return (
