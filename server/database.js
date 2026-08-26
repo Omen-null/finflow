@@ -79,11 +79,11 @@ export const initDatabase = async () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     `);
 
-    console.log(`✅ MySQL Database '${DB_CONFIG.database}' connected and initialized successfully!`);
+    console.log(`[Database] MySQL Database '${DB_CONFIG.database}' connected and initialized successfully.`);
     return pool;
   } catch (error) {
-    console.error('⚠️ MySQL Connection Warning:', error.message);
-    console.log('💡 Note: Please make sure MySQL / XAMPP is running on port 3306 and check credentials in .env');
+    console.error('[Database Warning] MySQL Connection:', error.message);
+    console.log('[Database Info] Ensure MySQL service is running on port 3306 and check credentials in .env');
     // Still create pool so endpoints return clear database connection status
     pool = mysql.createPool(DB_CONFIG);
     return pool;

@@ -1,52 +1,50 @@
-# FinFlow — Full-Stack MySQL Financial Intelligence & Management Suite
+# FinFlow - Full-Stack MySQL Financial Intelligence & Management Suite
 
-FinFlow is a high-performance, full-stack financial analytics and expense management platform built for modern tech teams, freelancers, and businesses. Powered by **React 19 + Express.js + MySQL Database + JWT Authentication**, it delivers real-time visibility into revenue streams, operating burn rates, budget allocations, and cash flow trends.
-
-![FinFlow Dashboard](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80)
+FinFlow is a high-performance, full-stack financial analytics and expense management platform built for modern engineering teams, freelancers, and businesses. Powered by React 19, Express.js, MySQL Database, and JWT Authentication, it delivers real-time visibility into revenue streams, operating burn rates, budget allocations, and cash flow trends.
 
 ---
 
-## 🌟 Core Features
+## Core Features
 
-### 🔐 Full-Stack MySQL & User Authentication
-- **Real MySQL Database Persistence**: All user accounts, transactions, and budgets are securely stored in MySQL tables (`users`, `transactions`, `budgets`).
+### Full-Stack MySQL & User Authentication
+- **Real MySQL Database Persistence**: User accounts, transactions, and budgets are securely stored in normalized MySQL tables (`users`, `transactions`, `budgets`).
 - **User Isolation & Security**: Each user registers with bcrypt-hashed passwords and receives a secure JWT token.
-- **Zero Fake Data for Real Accounts**: New accounts start with clean, private ledgers ready for real-world personal or business tracking.
+- **Clean Ledger for Real Accounts**: New accounts start with clean, private ledgers ready for real-world personal or business tracking.
 
-### 📊 Real-Time Financial Analytics
+### Real-Time Financial Analytics
 - **KPI Performance Cards**: Live tracking of Net Balance, Monthly Inflows, Recurring Burn, and Target Savings Rate.
 - **Interactive Cash Flow Trends**: Recharts-powered Area and Bar charts displaying Gross Revenue vs Operating Costs.
 - **Category Expense Breakdown**: Dynamic donut visualization with proportional expenditure calculations.
 
-### 💳 Complete Transactions Ledger (CRUD)
-- **Live Search & Multi-Filters**: Instant text search across vendors/notes with type, category, and date-range filters.
+### Complete Transactions Ledger (CRUD)
+- **Live Search & Multi-Filters**: Instant text search across vendors and notes with type, category, and date-range filters.
 - **Sorting & Pagination**: Column sorting by Date, Title, Category, and Amount.
 - **Transaction Modal**: Add and edit entries with client-side form validation and custom feedback toasts.
 - **Data Export**: One-click CSV ledger export for spreadsheet audits.
 
-### 🎯 Budget Targets & Spending Limits
+### Budget Targets & Spending Limits
 - **Category Quotas**: Visual budget progress bars with automatic alert thresholds (Warning at 80%+, Exceeded at 100%+).
 - **Custom Goals**: Add, update, and remove department spending limits with instant recalculation.
 
-### 🎨 Human-Centered UX
+### Human-Centered UX
 - **Theme Support**: Seamless Dark Mode and Light Mode switching with persistent state.
 - **Multi-Currency Engine**: Instant toggle between USD ($), EUR (€), and GBP (£).
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Backend**: [Node.js](https://nodejs.org/) + [Express.js](https://expressjs.com/)
-- **Database**: [MySQL](https://www.mysql.com/) (Compatible with XAMPP, WAMP, Docker, or MySQL Workbench)
-- **Authentication**: JWT (JSON Web Tokens) + `bcryptjs`
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Charts & Data Viz**: [Recharts](https://recharts.org/)
-- **Icons**: [Lucide React](https://lucide.dev/)
+- **Frontend**: React 19, Vite
+- **Backend**: Node.js, Express.js
+- **Database**: MySQL (Compatible with XAMPP, WAMP, Docker, or MySQL Workbench)
+- **Authentication**: JWT (JSON Web Tokens), bcryptjs
+- **Styling**: Tailwind CSS
+- **Charts & Data Viz**: Recharts
+- **Icons**: Lucide React
 
 ---
 
-## 🗄️ Database Architecture (MySQL)
+## Database Architecture (MySQL)
 
 ```sql
 CREATE DATABASE IF NOT EXISTS `finflow_db`;
@@ -92,12 +90,12 @@ CREATE TABLE `budgets` (
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
-### 1. Start MySQL (e.g. XAMPP)
-Start the **MySQL** module in **XAMPP Control Panel** (or your local MySQL service).
+### 1. Start MySQL Service
+Start the MySQL service via XAMPP Control Panel, WampServer, or local MySQL instance (Port 3306).
 
-### 2. Configure Environment (`.env`)
+### 2. Configure Environment (.env)
 Create or edit `.env` in the root folder:
 ```env
 PORT=5000
@@ -115,10 +113,10 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-* Backend API runs on: `http://localhost:5000`
-* Frontend App runs on: `http://localhost:5173`
+- Backend API: `http://localhost:5000`
+- Frontend App: `http://localhost:5173`
 
 ---
 
-## 📄 License
+## License
 MIT License. Free for personal and commercial usage.

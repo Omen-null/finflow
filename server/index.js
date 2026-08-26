@@ -26,5 +26,5 @@ app.get('/api/health', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 FinFlow Express Server running on http://localhost:${PORT}`);
+  console.log(`[Server] FinFlow Express Server running on http://localhost:${PORT}`);
 });
